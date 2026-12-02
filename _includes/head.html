@@ -16,6 +16,8 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
+  {% feed_meta %}
   <title>{% if page.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }} - {{ site.subtitle | escape }}{% endif %}</title>
   <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description | escape }}{% endif %}">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
@@ -38,11 +40,11 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "{{ page.title | escape }}",
-    "description": "{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.excerpt | strip_html | strip_newlines | truncate: 160 | jsonify }},
     "author": {
       "@type": "Person",
-      "name": "{{ site.author.name }}"
+      "name": {{ site.author.name | jsonify }}
     },
     "datePublished": "{{ page.date | date_to_xmlschema }}",
     "mainEntityOfPage": {

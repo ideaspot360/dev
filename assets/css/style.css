@@ -409,12 +409,49 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 
 /* Responsive */
 @media (max-width: 640px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .site-title {
+    font-size: 1.05rem;
+    min-width: 0;
+  }
+  .site-title .badge {
+    display: none;
+  }
+  nav.site-nav {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  nav.site-nav a {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
   article.post-content h1 {
     font-size: 1.75rem;
   }
   .hero h1 {
     font-size: 1.6rem;
   }
+}
+
+article.post-content :not(pre) > code,
+.entry-content :not(pre) > code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+article.post-content table,
+.entry-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 /* ==========================================================================

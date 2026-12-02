@@ -22,7 +22,6 @@ kramdown:
 author:
   name: IdeaSpot360 Engineering Notes
   bio: An open technical notebook sharing hands-on post-mortems, kernel-level root causes, and production-ready configs.
-  avatar: /assets/images/author.png
 
 # Navigation
 header_pages:
@@ -47,4 +46,5 @@ exclude:
   - Gemfile.lock
   - node_modules/
   - vendor/
+  - draft/
 
