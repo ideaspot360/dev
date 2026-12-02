@@ -1,10 +1,10 @@
-{% if site.google_adsense_client != "" %}
+{% if site.google_adsense_client != "" and site.google_adsense_slot and site.google_adsense_slot != "" and site.google_adsense_slot != "default" %}
 <div class="ad-slot">
   <!-- Google AdSense Unit -->
   <ins class="adsbygoogle"
        style="display:block"
        data-ad-client="{{ site.google_adsense_client }}"
-       data-ad-slot="default"
+       data-ad-slot="{{ site.google_adsense_slot }}"
        data-ad-format="auto"
        data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
