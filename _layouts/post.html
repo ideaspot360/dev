@@ -50,4 +50,43 @@ layout: default
     <strong style="display: block; margin-bottom: 4px; color: var(--text-color);">Technical Disclaimer</strong>
     This article is provided for informational and educational purposes only. While every reasonable effort has been made to verify technical accuracy at the time of publication, software versions, kernel behaviors, and cloud configurations evolve rapidly, and occasional errors or omissions may occur. All content, code snippets, and CLI commands are provided &ldquo;as is&rdquo; without warranty of completeness or accuracy. Always validate changes in a non-production staging environment before applying them to live systems; IdeaSpot360 assumes no liability for any service disruption, data loss, or damages resulting from the use of this material. All trademarks belong to their respective owners.
   </aside>
+
+  {% assign primary_cat = page.category | default: page.categories.first %}
+  {% assign related_pool = site.categories[primary_cat] %}
+  {% if related_pool and related_pool.size > 1 %}
+  <section class="related-posts" aria-label="Related Articles">
+    <h3 class="related-posts-title">Related Articles in {{ primary_cat }}</h3>
+    <div class="related-posts-grid">
+      {% assign related_count = 0 %}
+      {% for rel_post in related_pool %}
+        {% if rel_post.url != page.url and related_count < 4 %}
+          {% assign related_count = related_count | plus: 1 %}
+          <a href="{{ rel_post.url | relative_url }}" class="related-post-card">
+            <span class="related-post-date">{{ rel_post.date | date: "%b %d, %Y" }}</span>
+            <span class="related-post-name">{{ rel_post.title }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.previous or page.next %}
+  <nav class="post-prev-next" aria-label="Post navigation">
+    {% if page.previous %}
+    <a href="{{ page.previous.url | relative_url }}" class="post-nav-card post-nav-prev">
+      <span class="post-nav-label">&larr; Previous Article</span>
+      <span class="post-nav-title">{{ page.previous.title }}</span>
+    </a>
+    {% else %}
+    <div class="post-nav-spacer"></div>
+    {% endif %}
+    {% if page.next %}
+    <a href="{{ page.next.url | relative_url }}" class="post-nav-card post-nav-next">
+      <span class="post-nav-label">Next Article &rarr;</span>
+      <span class="post-nav-title">{{ page.next.title }}</span>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
 </article>
