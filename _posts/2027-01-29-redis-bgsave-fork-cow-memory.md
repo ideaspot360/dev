@@ -63,7 +63,7 @@ sysctl vm.overcommit_memory
 cat /sys/kernel/mm/transparent_hugepage/enabled
 ```
 
-Confirm `sysctl` returns `vm.overcommit_memory = 1` and the THP output highlights `[never]`. You can also check the exact CoW overhead of the last background save directly in Redis with `redis-cli INFO persistence` (inspect `rdb_last_cow_size` and `aof_last_cow_size`).
+Confirm `sysctl` returns `vm.overcommit_memory = 1` and the THP output highlights `[never]`. Because already-allocated memory pages in a running process may remain backed by THP, schedule a rolling restart (or failover) of `redis-server` after disabling THP so the change takes full effect. You can also check the exact CoW overhead of the last background save directly in Redis with `redis-cli INFO persistence` (inspect `rdb_last_cow_size` and `aof_last_cow_size`).
 
 In Prometheus, track Redis physical RSS memory against dataset memory using standard `redis_exporter` Gauge metrics:
 
