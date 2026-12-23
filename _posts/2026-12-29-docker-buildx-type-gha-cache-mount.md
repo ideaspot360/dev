@@ -1,14 +1,14 @@
 ---
 date: 2026-12-29 10:17:44 +0900
 layout: post
-title: "Accelerating Slow CI Docker Builds with Buildx type=gha Cache and RUN --mount=type=cache"
+title: "Speeding Up Docker CI Builds with Buildx type=gha Cache"
 category: Cloud & DevOps
 tags: [Docker, Buildx, BuildKit, GitHub Actions, CI/CD, Caching, Troubleshooting]
 pair_id: "pair_20261229"
 fact_check_sources:
   - "https://docs.docker.com/build/cache/backends/gha/"
   - "https://docs.docker.com/build/cache/optimize/"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 A multi-stage `Dockerfile` builds in 12 seconds on a developer's laptop, yet takes 11 minutes on every single GitHub Actions pull request. Inspecting the workflow logs reveals that `npm ci`, `pip install`, or `go mod download` re-downloads hundreds of megabytes of packages from scratch on every ephemeral runner, even when `package-lock.json` did not change.
@@ -88,7 +88,15 @@ docker buildx du --verbose
 gh cache list --limit 10
 ```
 
-## 4. Summary
+## 4. When NOT to Use `type=gha,mode=max` (Failure Conditions & Trade-offs)
+
+- **10 GB included cache thrashing**: `mode=max` exports every intermediate build stage and cache mount. In monorepos with many concurrent feature branches, exceeding the 10 GB included repository cache triggers LRU eviction (unless pay-as-you-go extra cache storage is configured)—add `scope=` or switch heavy multi-service repos to a registry cache (`type=registry,mode=max`).
+- **Large ephemeral artifacts in cache mounts**: Avoid caching build outputs that change on every commit inside `RUN --mount=type=cache` without strict cleanup; cache mounts are intended for immutable package tarballs (`/root/.npm`, `/go/pkg/mod`, `/root/.cache/pip`).
+- **Cross-architecture builds without scoping**: Mixing `linux/amd64` and `linux/arm64` jobs under the same `scope` causes cache misses and overwrites.
+
+*(Note: Configuration flags reflect Docker Buildx `type=gha` and GitHub Actions Cache official documentation.)*
+
+## 5. Summary
 
 1. Multi-stage `Dockerfile` builds lose their `builder` stage cache unless `cache-to: type=gha,mode=max` is explicitly set.
 2. Pair `mode=max` with `scope=` per image and `RUN --mount=type=cache` (with `# syntax=docker/dockerfile:1`) so dependency updates reuse cached package archives instead of re-downloading everything.

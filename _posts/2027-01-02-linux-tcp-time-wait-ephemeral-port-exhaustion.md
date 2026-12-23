@@ -1,14 +1,14 @@
 ---
 date: 2027-01-02 10:15:39 +0900
 layout: post
-title: "Resolving Linux TCP TIME_WAIT Ephemeral Port Exhaustion (EADDRNOTAVAIL) in High-Throughput Proxies"
+title: "Fixing Linux TCP TIME_WAIT Port Exhaustion (EADDRNOTAVAIL)"
 category: Systems & Networking
 tags: [Linux, TCP, TIME_WAIT, EADDRNOTAVAIL, sysctl, ip_local_port_range, tcp_tw_reuse, Troubleshooting]
 pair_id: "pair_20270102"
 fact_check_sources:
   - "https://docs.kernel.org/networking/ip-sysctl.html"
   - "https://man7.org/linux/man-pages/man2/connect.2.html"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 High-throughput API gateways, Nginx reverse proxies, and load generators often hit a wall around 450-500 requests per second to a single upstream IP:port. Outbound `connect()` calls suddenly fail with `EADDRNOTAVAIL` (`Cannot assign requested address`), even though CPU, memory, and file descriptors (`ulimit -n`) still have plenty of headroom.
@@ -84,7 +84,15 @@ ss -tan state time-wait | wc -l
 sysctl net.ipv4.ip_local_port_range net.ipv4.tcp_tw_reuse net.ipv4.tcp_timestamps
 ```
 
-## 4. Summary
+## 4. When NOT to Use `tcp_tw_reuse = 1` Blindly (Trade-offs)
+
+- **Do not confuse with inbound server sockets**: `tcp_tw_reuse` applies to **outbound** client `connect()` calls (like a proxy talking to an upstream). It does not fix slow application handlers leaving thousands of inbound connections stuck in `CLOSE_WAIT`.
+- **Disabled `tcp_timestamps`**: `tcp_tw_reuse` depends on `net.ipv4.tcp_timestamps = 1`. If a security hardening script forced `tcp_timestamps = 0`, `tcp_tw_reuse` has no effect.
+- **Conflicting listening ports in `ip_local_port_range`**: Widening the ephemeral range down to `1024` can collide with services that bind high fixed ports (e.g., `3000`, `5432`, `6379`, `8080`). Protect fixed ports with `net.ipv4.ip_local_reserved_ports` or start the range at `10000`–`15000`.
+
+*(Note: Sysctl semantics follow Linux kernel `ip-sysctl.rst` documentation; `tcp_tw_recycle` was removed in Linux 4.12.)*
+
+## 5. Summary
 
 1. `EADDRNOTAVAIL` under high outbound QPS means `TIME_WAIT` sockets (`60s` Linux hold) exhausted `net.ipv4.ip_local_port_range`.
 2. Never attempt `tcp_tw_recycle` (removed since Linux 4.12); enable HTTP Keep-Alive connection pooling first.

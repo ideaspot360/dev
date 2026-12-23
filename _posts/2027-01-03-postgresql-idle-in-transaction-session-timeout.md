@@ -1,14 +1,14 @@
 ---
 date: 2027-01-03 10:24:11 +0900
 layout: post
-title: "Resolving PostgreSQL idle in transaction Lock Blocking and Autovacuum Bloat"
+title: "Fixing PostgreSQL idle in transaction Locks and Bloat"
 category: Database & Storage
 tags: [PostgreSQL, idle_in_transaction_session_timeout, Autovacuum, Locks, Bloat, pg_stat_activity, Troubleshooting]
 pair_id: "pair_20270103"
 fact_check_sources:
   - "https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT"
   - "https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 A routine `ALTER TABLE orders ADD COLUMN ...` migration hangs indefinitely in PostgreSQL, and within seconds dozens of production `SELECT` and `UPDATE` queries pile up behind it until the entire API stalls. When you inspect `pg_stat_activity`, the blocking PID is not executing a heavy query at all—its state is simply `idle in transaction`, left open for 45 minutes by an application bug or a paused debugger.
@@ -83,7 +83,15 @@ psql -U postgres -d prod_db -c "SELECT relname, n_dead_tup FROM pg_stat_user_tab
 
 Notice that even with PgBouncer `pool_mode = transaction`, an `idle in transaction` session pins its backend PostgreSQL connection until `COMMIT` or `idle_in_transaction_session_timeout` fires—making this timeout essential for pooler stability as well.
 
-## 4. Summary
+## 4. When NOT to Set Aggressive Global Timeouts (Trade-offs)
+
+- **Interactive BI / debugging sessions**: Setting `idle_in_transaction_session_timeout = '10s'` globally in `postgresql.conf` breaks legitimate human SQL troubleshooting and tools that pause briefly between statements inside a transaction. Scope tight timeouts to application roles (`ALTER ROLE app_writer SET ...`).
+- **Batch jobs or `pg_dump` backups**: Long-running maintenance roles can sit idle while streaming data out over slow networks. Always exempt backup/migration roles or use a separate timeout profile.
+- **Misunderstanding `SQLSTATE 25P03`**: Enabling the timeout stops DB lock pile-ups and bloat, but applications that fail to catch closed-connection errors will return `500` until the underlying unclosed transaction or external HTTP call inside `@Transactional` is fixed.
+
+*(Note: Behavior reflects PostgreSQL official client runtime configuration documentation for `idle_in_transaction_session_timeout`.)*
+
+## 5. Summary
 
 1. `statement_timeout` does **not** protect against `idle in transaction` sessions; `idle_in_transaction_session_timeout` defaults to `0` (disabled).
 2. Unclosed transactions both block DDL (`ACCESS EXCLUSIVE` lock queues) and freeze autovacuum's `xmin` horizon, causing severe table bloat.

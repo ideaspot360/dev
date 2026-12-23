@@ -1,14 +1,14 @@
 ---
 date: 2027-01-01 10:32:47 +0900
 layout: post
-title: "Eliminating Kubernetes Rolling Update 502 Bad Gateway Errors with preStop Hooks and Endpoint Propagation"
+title: "Fixing Kubernetes Rolling Update 502 with preStop Hooks"
 category: Cloud & DevOps
 tags: [Kubernetes, preStop, 502 Bad Gateway, Rolling Update, kube-proxy, terminationGracePeriodSeconds, Troubleshooting]
 pair_id: "pair_20270101"
 fact_check_sources:
   - "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination"
   - "https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 Every time you deploy a new version of a microservice via `kubectl rollout` or scale down an HPA replica set, monitoring dashboards spike with transient `502 Bad Gateway` or `connect: connection refused` errors for 3 to 5 seconds. The new pods are healthy and the old pods exited cleanly with `Exit Code 0`, yet live customer traffic was dropped mid-deploy.
@@ -78,7 +78,15 @@ kubectl rollout restart deployment/orders-api -n prod
 kubectl get endpointslices -l kubernetes.io/service-name=orders-api -n prod -w
 ```
 
-## 4. Summary
+## 4. When NOT to Use Long `preStop` Sleeps (Trade-offs)
+
+- **Distroless images with `exec: ["sh", "-c", "sleep 10"]`**: Distroless containers have no `/bin/sh` or `sleep` binary, so the hook fails silently or logs `FailedPreStopHook`. On Kubernetes `1.29+` (GA/beta depending on cluster version), use native `lifecycle.preStop.sleep.seconds` instead.
+- **Overly long sleeps on short `terminationGracePeriodSeconds`**: Because `preStop` shares the `terminationGracePeriodSeconds` clock, setting `sleep 25` with the default `30s` grace leaves only `5s` for in-flight requests to drain before `SIGKILL`.
+- **Single-replica deployments**: During a `Recreate` rollout with 1 replica, `preStop` only delays replacement without preventing downtime; keep at least 2 replicas with `maxUnavailable: 0` for zero-downtime rollouts.
+
+*(Note: Hook timing reflects Kubernetes official Pod Termination Lifecycle documentation.)*
+
+## 5. Summary
 
 1. Rolling-update `502 Bad Gateway` errors happen because `kubelet` kills the Pod before `EndpointSlices`, `kube-proxy`, and Ingress finish removing its IP.
 2. Add a `preStop` `sleep 10` hook so the container keeps serving stale-routed requests until network propagation finishes, then drains gracefully on `SIGTERM`.

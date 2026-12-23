@@ -1,14 +1,14 @@
 ---
 date: 2026-12-30 10:21:19 +0900
 layout: post
-title: "Resolving PgBouncer Transaction Pooling prepared statement already exists Errors with max_prepared_statements"
+title: "Fixing PgBouncer prepared statement already exists Errors"
 category: Database & Storage
 tags: [PgBouncer, PostgreSQL, Prepared Statements, Transaction Pooling, Prisma, psycopg, Troubleshooting]
 pair_id: "pair_20261230"
 fact_check_sources:
   - "https://www.pgbouncer.org/config.html#max_prepared_statements"
   - "https://www.pgbouncer.org/changelog.html"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 When you place PgBouncer in front of PostgreSQL using `pool_mode = transaction` to handle thousands of concurrent application connections, queries often fail immediately in production with `ERROR: prepared statement "s1" already exists` or `ERROR: prepared statement "lrupsc_1_0" does not exist`. Everything worked against a direct PostgreSQL port in local development, yet breaks under PgBouncer.
@@ -68,7 +68,15 @@ psql -h 127.0.0.1 -p 6432 -U pgbouncer -d pgbouncer -c "SHOW POOLS;"
 psql -h 127.0.0.1 -p 6432 -U pgbouncer -d pgbouncer -c "SHOW STATS;"
 ```
 
-## 4. Summary
+## 4. When NOT to Rely on `max_prepared_statements` (Trade-offs)
+
+- **Manual SQL `PREPARE` / `DEALLOCATE`**: PgBouncer tracks only wire-protocol extended queries (`Parse`/`Bind`/`Execute`). Raw SQL `PREPARE` statements remain session-scoped and still fail under `pool_mode = transaction`.
+- **Excessively high `max_prepared_statements` values**: Setting `10000+` inflates PgBouncer memory usage across thousands of client connections. Size it close to your ORM/driver cache (typically `100` to `200`).
+- **Schema migrations and session-level features**: DDL migrations, `SET LOCAL`-less session variables, `LISTEN/NOTIFY`, and advisory session locks still require a direct PostgreSQL connection or a separate `pool_mode = session` listener.
+
+*(Note: Behavior reflects PgBouncer 1.21+ official configuration documentation for `max_prepared_statements`.)*
+
+## 5. Summary
 
 1. `prepared statement already exists` behind PgBouncer happens because `pool_mode = transaction` multiplexes backend sessions while client drivers assume session-scoped statement caches.
 2. Upgrade to **PgBouncer 1.21.0+** and set `max_prepared_statements = 200` in `pgbouncer.ini` instead of downgrading to `session` pooling; PgBouncer will map client statement names and replay `PARSE` transparently across pooled backend servers.

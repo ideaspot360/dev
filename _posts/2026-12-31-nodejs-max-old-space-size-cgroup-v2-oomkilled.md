@@ -1,14 +1,14 @@
 ---
 date: 2026-12-31 10:28:13 +0900
 layout: post
-title: "Preventing Node.js JavaScript Heap Out of Memory and OOMKilled Under cgroup v2"
+title: "Preventing Node.js Heap OOM and OOMKilled in cgroup v2"
 category: Systems & Networking
 tags: [Node.js, V8, max-old-space-size, cgroupv2, OOMKilled, Kubernetes, Troubleshooting]
 pair_id: "pair_20261231"
 fact_check_sources:
   - "https://nodejs.org/api/cli.html#--max-old-space-sizesize-in-mib"
   - "https://nodejs.org/api/process.html#processmemoryusage"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 Node.js services running inside Kubernetes or Docker containers with Linux `cgroup v2` memory limits (`memory.max`) often fail in two confusing ways: either V8 crashes mid-request with `FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory`, or the pod vanishes silently with `OOMKilled` (`Exit Code 137`) before V8 ever throws an exception.
@@ -86,7 +86,15 @@ kubectl exec -it deploy/web-api -- cat /sys/fs/cgroup/memory.max
 kubectl exec -it deploy/web-api -- node -e "console.log(require('v8').getHeapStatistics().heap_size_limit / 1024 / 1024)"
 ```
 
-## 4. Summary
+## 4. When NOT to Rely on `--max-old-space-size` Alone (Trade-offs)
+
+- **Off-heap `Buffer` or native C++ addon leaks**: Streaming uploads, `sharp`/`libvips`, `zlib`, and WebAssembly allocations sit outside V8 old-space (`external` / `arrayBuffers`). Lowering `--max-old-space-size` will not stop native memory leaks from triggering `OOMKilled` (`Exit Code 137`).
+- **Tiny containers (`<= 256 MiB`)**: On very small pods, reserving 30% headroom leaves too little V8 old-space for modern frameworks (Next.js/NestJS). Either raise the container limit or inspect heap snapshots (`--heapsnapshot-near-heap-limit=1`).
+- **Fixed `NODE_OPTIONS` overriding entrypoint scripts**: Verify no Kubernetes `env` var hardcodes a stale `--max-old-space-size`, because CLI flags and `NODE_OPTIONS` precedence can silently override dynamic calculations.
+
+*(Note: Ratios and APIs follow Node.js official CLI and `process.memoryUsage()` documentation.)*
+
+## 5. Summary
 
 1. Node.js `rss` includes `Buffer` allocations and C++ overhead outside V8's `--max-old-space-size`.
 2. Budget `--max-old-space-size` at **70% to 75%** of your cgroup v2 `memory.max` (e.g., `716 MiB` for `1024 MiB`, `1536 MiB` for `2048 MiB`).
