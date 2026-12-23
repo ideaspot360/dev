@@ -1,14 +1,14 @@
 ---
 date: 2026-12-28 10:34:51 +0900
 layout: post
-title: "Resolving gRPC RESOURCE_EXHAUSTED (Received Message Larger Than Max) Across Go Services and Proxies"
+title: "Fixing gRPC RESOURCE_EXHAUSTED MaxRecvMsgSize Errors"
 category: Systems & Networking
 tags: [gRPC, Go, RESOURCE_EXHAUSTED, MaxRecvMsgSize, Envoy, Protobuf, Troubleshooting]
 pair_id: "pair_20261228"
 fact_check_sources:
   - "https://pkg.go.dev/google.golang.org/grpc#MaxRecvMsgSize"
   - "https://pkg.go.dev/google.golang.org/grpc#MaxCallRecvMsgSize"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 A gRPC microservice works flawlessly in staging for months, then suddenly fails in production when a batch endpoint returns a larger Protobuf payload. Instead of a timeout or HTTP `413`, callers receive `code = ResourceExhausted` with `grpc: received message larger than max (6291456 vs. 4194304)`.
@@ -90,7 +90,15 @@ grpcurl -plaintext -max-msg-sz 16777216 -d @ localhost:50051 orders.v1.OrderServ
 kubectl logs deploy/orders-grpc --tail=50 | grep -i "ResourceExhausted"
 ```
 
-## 4. Summary
+## 4. When NOT to Raise `MaxRecvMsgSize` (Failure Conditions & Trade-offs)
+
+- **Unbounded bulk exports or file uploads**: Raising unary limits to `100 MiB+` ties up HTTP/2 streams, causes head-of-line blocking, and inflates per-request heap allocation—increasing GC pressure and OOM risk. Use **gRPC streaming** or presigned object storage URLs instead.
+- **Memory-constrained sidecars or small pods**: A `32 MiB` limit with 50 concurrent RPCs can buffer over `1.6 GiB` of decoded Protobuf payloads in flight. Always size limits against worst-case concurrency and container `GOMEMLIMIT`.
+- **Upstream proxy mismatch**: Raising Go limits alone fails when Envoy, ALB, or NGINX Ingress (`proxy-body-size` default `1m`) enforces a smaller cap in front of the service.
+
+*(Note: Default `4 MiB` limits and option signatures follow official `google.golang.org/grpc` GoDoc specifications.)*
+
+## 5. Summary
 
 1. gRPC-Go enforces a **4 MiB (`4,194,304` bytes)** default `MaxRecvMsgSize` on servers and `MaxCallRecvMsgSize` on clients.
 2. Always configure matching, bounded limits (such as `16 MiB` or `32 MiB`) on **both** sender and receiver—and check any Envoy/Ingress body limits in between.

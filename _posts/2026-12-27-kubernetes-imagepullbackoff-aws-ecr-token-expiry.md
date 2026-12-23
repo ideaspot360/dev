@@ -1,14 +1,14 @@
 ---
 date: 2026-12-27 10:19:37 +0900
 layout: post
-title: "Debugging Kubernetes ImagePullBackOff Caused by AWS ECR 12-Hour Token Expiry"
+title: "Fixing Kubernetes ImagePullBackOff from ECR Token Expiry"
 category: Cloud & DevOps
 tags: [Kubernetes, AWS ECR, ImagePullBackOff, ErrImagePull, imagePullSecrets, EKS, Troubleshooting]
 pair_id: "pair_20261227"
 fact_check_sources:
   - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html"
   - "https://kubernetes.io/docs/tasks/administer-cluster/kubelet-credential-provider/"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 A Kubernetes deployment succeeds at 09:00 AM, passes every readiness check, and runs smoothly all day—until a horizontal autoscaler scales out new pods at 10:00 PM and every new pod immediately gets stuck in `ErrImagePull` and `ImagePullBackOff`. Nothing changed in the container image tag or IAM policy, yet `kubelet` rejects every pull with `401 Unauthorized` or `authorization token has expired`.
@@ -106,7 +106,15 @@ kubectl describe pod -l app=orders-api -n prod | grep -E "Successfully pulled|Im
 kubectl get secret ecr-secret -n prod -o jsonpath='{.metadata.managedFields[0].time}'
 ```
 
-## 4. Summary
+## 4. When NOT to Use CronJob Rotation or Node Credential Provider (Trade-offs)
+
+- **Managed Fargate / restricted hosts**: If you cannot modify kubelet flags or install host binaries (such as `ecr-credential-provider` on managed runtimes), fall back to a dedicated CronJob or External Secrets Operator—or platform-native ECR integration.
+- **Pod IRSA confusion**: A common mistake is attaching `ecr:GetAuthorizationToken` only to the application Pod's ServiceAccount. Image pulls happen at the **node `kubelet` layer**, so permissions must sit on the **worker node IAM role** (not the app Pod role).
+- **Over-broad CronJob RBAC**: The `ecr-refresher-sa` ServiceAccount only needs `get/create/patch` on Secrets in target namespaces (not cluster-admin). Scope it with a minimal `Role` + `RoleBinding`.
+
+*(Note: Configuration blocks reflect AWS ECR and Kubernetes Kubelet Credential Provider official documentation.)*
+
+## 5. Summary
 
 1. AWS ECR tokens from `get-login-password` expire strictly after **12 hours**, making static `imagePullSecrets` a ticking time bomb on dynamic worker nodes.
 2. On EKS or AWS-hosted clusters, remove `imagePullSecrets` and rely on the **Kubelet Credential Provider** backed by the worker node's IAM Instance Profile with `AmazonEC2ContainerRegistryPullOnly` (note that container image pulls happen at the node `kubelet` layer, not via Pod IRSA).

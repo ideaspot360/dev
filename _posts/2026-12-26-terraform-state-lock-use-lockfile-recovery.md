@@ -1,14 +1,14 @@
 ---
 date: 2026-12-26 10:27:14 +0900
 layout: post
-title: "Resolving Terraform State Lock (ConditionalCheckFailedException) and Migrating to S3 Native use_lockfile"
+title: "Fixing Terraform State Lock and S3 Native use_lockfile"
 category: Cloud & DevOps
 tags: [Terraform, AWS S3, DynamoDB, State Lock, use_lockfile, IaC, Troubleshooting]
 pair_id: "pair_20261226"
 fact_check_sources:
   - "https://developer.hashicorp.com/terraform/language/backend/s3"
   - "https://developer.hashicorp.com/terraform/cli/commands/force-unlock"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 When a CI/CD runner is killed mid-run by a spot-instance preemption or a cancelled GitHub Actions workflow, subsequent `terraform plan` and `terraform apply` runs immediately fail with `Error acquiring the state lock` and `ConditionalCheckFailedException`. Even though no deployment is running anymore, the remote backend refuses every operation until the orphaned lock is safely cleared.
@@ -110,7 +110,15 @@ terraform plan -lock-timeout=30s
 aws s3 ls s3://company-tfstate-prod/prod-infra/
 ```
 
-## 4. Summary
+## 4. When NOT to Use `force-unlock` or `use_lockfile` (Failure Conditions & Trade-offs)
+
+- **When a slow apply is still active**: Running `terraform force-unlock` while an RDS, EKS, or NAT gateway update is legitimately running in CI/CD lets a second run overwrite `terraform.tfstate` and corrupt managed resource mappings.
+- **Terraform versions below `v1.10.0`**: S3 native locking (`use_lockfile = true`) requires Terraform `v1.10.0+` (generally available in `v1.11+`). Running mixed CI/developer CLI versions where older clients ignore `.tflock` silently disables locking.
+- **OpenTofu or third-party wrappers**: Confirm runner/wrapper compatibility before deleting the legacy DynamoDB table; run both locks briefly only during a coordinated migration window.
+
+*(Note: Backend syntax and deprecation notes reflect HashiCorp Terraform official S3 backend documentation for v1.10/v1.11+.)*
+
+## 5. Summary
 
 1. Never use `-lock=false` in CI/CD; always verify the `Who` / `Created` metadata first and run `terraform force-unlock <LOCK_ID>`.
 2. On Terraform v1.10+, `use_lockfile = true` replaces DynamoDB lock tables with native S3 `.tflock` conditional writes.
