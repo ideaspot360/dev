@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270113
 layout: post
-title: "Resolving Prometheus TSDB Out-of-Order Sample Rejections with out_of_order_time_window and Vertical Compaction"
+title: "Fixing Prometheus TSDB Out-of-Order Sample Rejections"
 date: 2027-01-13 10:21:11 +0900
 category: "Cloud & DevOps"
 tags: ["Prometheus", "TSDB", "Observability", "OTLP", "Compaction", "DevOps"]
-verification_date: "2026-12-17"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://prometheus.io/docs/prometheus/latest/configuration/configuration/", "https://prometheus.io/docs/prometheus/latest/storage/"]
 ---
 
@@ -81,6 +81,12 @@ sum by (instance) (rate(prometheus_tsdb_out_of_order_samples_appended_total[5m])
 ```promql
 sum by (instance) (rate(prometheus_tsdb_too_old_samples_total[5m]))
 ```
+
+## When NOT to Enable a Large `out_of_order_time_window` (Trade-offs)
+
+- **Clock skew masquerading as late arrivals**: If one edge node's NTP clock drifts 20 minutes into the past, widening `out_of_order_time_window` hides the broken host clock instead of fixing it. Alert on host clock offset (`chronyc tracking` / `node_timex_offset_seconds`) first.
+- **Thanos / Mimir / object-store compatibility**: Vertical compaction creates overlapping blocks inside local TSDB until compacted. Verify downstream block uploaders and query-frontends support overlapping blocks before enabling wide windows.
+- **Memory and compaction CPU spikes**: Very large windows (hours to days) bloat the in-memory `ooo_head` and WBL segments on disk—start with the smallest window covering p99 collector retry delay (typically `10m`–`30m`).
 
 ## References
 

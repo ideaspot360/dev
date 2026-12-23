@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270110
 layout: post
-title: "Resolving Linux systemd TasksMax and cgroup v2 pids.max Thread Creation Failures (EAGAIN)"
+title: "Fixing Linux systemd TasksMax and pids.max EAGAIN Errors"
 date: 2027-01-10 10:19:44 +0900
 category: "Systems & Networking"
 tags: ["Linux", "systemd", "cgroups", "TasksMax", "EAGAIN", "Systems"]
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html", "https://docs.kernel.org/admin-guide/cgroup-v2.html"]
 ---
 
@@ -83,4 +83,10 @@ dmesg -T | grep "pids controller" | tail -n 5
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/actuator/health
 ```
 
-> Reference: [systemd.resource-control Official Manual (`TasksMax=`)](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html) and [Linux Kernel cgroup v2 (`pids` Controller) Official Docs](https://docs.kernel.org/admin-guide/cgroup-v2.html) (2026-12-14 verified)
+## When NOT to Raise `TasksMax` Blindly (Trade-offs)
+
+- **Genuine thread/goroutine leaks**: Raising `TasksMax` from `4096` to `65536` or `infinity` on a leaking service only delays exhaustion until the entire host PID space (`kernel.pid_max`) runs dry, locking out SSH and cron recovery.
+- **Unbounded Java/Python thread pools**: Each JVM OS thread reserves stack memory (`-Xss`, often `1 MiB` virtual / growing RSS). Thousands of extra threads can convert a clean `EAGAIN` failure into a container `OOMKilled` (`Exit Code 137`).
+- **Missing `DefaultTasksMax` awareness**: Check both the unit drop-in and `/etc/systemd/system.conf` so host-wide defaults remain predictable across reboots.
+
+> Reference: [systemd.resource-control Official Manual (`TasksMax=`)](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html) and [Linux Kernel cgroup v2 (`pids` Controller) Official Docs](https://docs.kernel.org/admin-guide/cgroup-v2.html) (2026-12-23 verified)

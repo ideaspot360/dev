@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270112
 layout: post
-title: "Resolving AWS ALB 502 Bad Gateway Caused by Keep-Alive Timeout Race Conditions in Node.js and Nginx"
+title: "Fixing AWS ALB 502 Bad Gateway Keep-Alive Timeout Races"
 date: 2027-01-12 10:18:29 +0900
 category: "Systems & Networking"
 tags: ["AWS", "ALB", "502BadGateway", "NodeJS", "Nginx", "Networking"]
-verification_date: "2026-12-17"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html", "https://nodejs.org/api/http.html#serverkeepalivetimeout"]
 ---
 
@@ -102,6 +102,12 @@ curl -sI https://api.example.com/healthz | grep -iE "HTTP/|keep-alive"
 ```promql
 sum by (load_balancer) (rate(aws_applicationelb_httpcode_elb_502_count_sum[5m]))
 ```
+
+## When NOT to Raise Keep-Alive Timers Blindly (Trade-offs)
+
+- **ALB idle timeout customized upward**: If operations raised ALB `idle_timeout.timeout_seconds` to `120s` or `300s` for slow exports, leaving Node.js at `65000ms` re-introduces the exact same `502` race condition. Always verify the live ALB attribute first.
+- **Memory & socket limits on small targets**: Holding idle connections longer increases open file descriptors and TLS session memory per pod. Check `ulimit -n` and `LimitNOFILE` when raising timeouts across hundreds of targets.
+- **Malformed upstream headers vs. `502` races**: Not all ALB `502` errors are keep-alive races—check CloudWatch `target_status_code` and `error_reason` to separate protocol parse errors or crashed targets (`OOMKilled`) from `FIN`/`RST` collisions.
 
 ## References
 

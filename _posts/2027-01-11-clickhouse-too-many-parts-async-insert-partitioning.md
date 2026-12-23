@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270111
 layout: post
-title: "Resolving ClickHouse TOO_MANY_PARTS (Code: 252) Insert Failures with Async Inserts and Partition Tuning"
+title: "Fixing ClickHouse TOO_MANY_PARTS (252) with Async Inserts"
 date: 2027-01-11 10:23:17 +0900
 category: "Database & Storage"
 tags: ["ClickHouse", "TOO_MANY_PARTS", "MergeTree", "Database", "Performance", "Architecture"]
-verification_date: "2026-12-16"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://clickhouse.com/docs/en/operations/settings/merge-tree-settings", "https://clickhouse.com/docs/en/optimize/asynchronous-inserts"]
 ---
 
@@ -116,6 +116,12 @@ SELECT database, table, elapsed, progress, num_parts
 FROM system.merges
 ORDER BY elapsed DESC;
 ```
+
+## When NOT to Rely on `async_insert = 1` Alone (Trade-offs)
+
+- **Bad partition keys still win**: If `PARTITION BY` includes high-cardinality columns like `user_id` or `tenant_id`, even buffered inserts create thousands of tiny unmergeable partitions and still hit `TOO_MANY_PARTS`. Fix the partition key to monthly (`toYYYYMM`) or daily (`toYYYYMMDD`) first.
+- **`wait_for_async_insert = 0` durability trade-off**: Disabling acknowledgment returns immediately to the client, but if the ClickHouse node crashes before flushing the in-memory buffer, recent rows are lost silently. Keep `wait_for_async_insert = 1` for financial or critical audit events.
+- **High-latency write spikes**: With `wait_for_async_insert = 1`, each client waits up to `async_insert_busy_timeout_ms` (`200 ms` default) until the batch flushes—size client timeouts accordingly.
 
 ## References
 

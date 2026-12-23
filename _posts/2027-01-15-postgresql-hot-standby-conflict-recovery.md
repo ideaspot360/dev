@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270115
 layout: post
-title: "Resolving PostgreSQL Hot Standby Conflicts (canceling statement due to conflict with recovery)"
+title: "Fixing PostgreSQL Hot Standby Recovery Conflicts"
 date: 2027-01-15 10:19:33 +0900
 category: "Database & Storage"
 tags: ["PostgreSQL", "Replication", "HotStandby", "VACUUM", "MVCC", "Database"]
-verification_date: "2026-12-17"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://www.postgresql.org/docs/current/hot-standby.html", "https://www.postgresql.org/docs/current/monitoring-stats.html"]
 ---
 
@@ -42,7 +42,7 @@ PostgreSQL resolves this conflict using two replica parameters in `postgresql.co
 | **`max_standby_streaming_delay`** | `30s` | Maximum time WAL replay pauses for conflicting standby queries | High values increase **replication lag** and unapplied WAL disk usage |
 | **`max_standby_archive_delay`** | `30s` | Same grace period when replaying WAL from archive | Delays archive recovery catch-up |
 | **`hot_standby_feedback`** | `off` | Standby reports its oldest active `xmin` to primary so `VACUUM` skips those rows | Long replica queries cause **primary table & index bloat** |
-| **`vacuum_defer_cleanup_age`** | `0` | Primary defers dead-tuple cleanup by N transactions | Mild buffer without full `hot_standby_feedback` bloat |
+| **`vacuum_defer_cleanup_age`** *(PG <=15 only)* | Removed in PG 16 | Legacy primary cleanup buffer; **removed in PostgreSQL 16** in favor of `hot_standby_feedback` and replication slots | Startup fails if left in PG 16+ `postgresql.conf` |
 
 Because `max_standby_streaming_delay` defaulted to `30s`, any reporting query running longer than 30 seconds while `VACUUM` touched `ledger_entries` was forcibly canceled so WAL replay could proceed.
 
@@ -64,7 +64,7 @@ Instead, separate latency-sensitive replica reads from long-running batch analyt
 +statement_timeout = '10min'
 ```
 
-In application code, read-only queries targeting replicas should also catch `SQLSTATE 40001` (`serialization_failure` / recovery conflict) and retry with jittered backoff, since replicas inherently mirror a shifting primary state. When `hot_standby_feedback = on` is enabled, keep `statement_timeout` bounded and pair it with dead-tuple monitoring on the primary (`pg_stat_user_tables.n_dead_tup`) so an abandoned analytics session cannot hold back `xmin` indefinitely and trigger table bloat or transaction ID wraparound pressure. Where separating an entire analytics replica is not feasible, tuning `vacuum_defer_cleanup_age` on the primary provides a smaller, bounded grace window measured in transactions rather than unbounded snapshot retention.
+In application code, read-only queries targeting replicas should also catch `SQLSTATE 40001` (`serialization_failure` / recovery conflict) and retry with jittered backoff, since replicas inherently mirror a shifting primary state. When `hot_standby_feedback = on` is enabled, keep `statement_timeout` bounded and pair it with dead-tuple monitoring on the primary (`pg_stat_user_tables.n_dead_tup`) so an abandoned analytics session cannot hold back `xmin` indefinitely and trigger table bloat or transaction ID wraparound pressure. Where separating an entire analytics replica is not feasible, note that **`vacuum_defer_cleanup_age` was removed in PostgreSQL 16** (leaving it in `postgresql.conf` prevents startup); rely on `hot_standby_feedback` paired with `statement_timeout` or physical replication slots with `max_slot_wal_keep_size`.
 
 ## Verification & Monitoring
 
@@ -83,6 +83,12 @@ sum by (datname) (rate(pg_stat_database_conflicts_confl_snapshot[5m]))
 ```promql
 max by (instance) (pg_replication_lag)
 ```
+
+## When NOT to Enable `hot_standby_feedback = on` Blindly (Trade-offs)
+
+- **Shared OLTP + long BI queries**: Leaving `hot_standby_feedback = on` with an unbounded reporting query pins the primary's `xmin` horizon backward, causing severe primary table/index bloat and autovacuum starvation.
+- **Unbounded `max_standby_streaming_delay = -1`**: Setting `-1` prevents query cancellations at the cost of freezing WAL replay indefinitely and serving stale data to every other reader on the replica.
+- **Upgrading to PostgreSQL 16+**: Remove any legacy `vacuum_defer_cleanup_age` directive from `postgresql.conf` before upgrading, since PostgreSQL 16 removed the parameter completely.
 
 ## References
 

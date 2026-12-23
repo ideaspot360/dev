@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270114
 layout: post
-title: "Resolving Linux cgroup v2 memory.high Throttling and PSI Stalls Before OOM Kills"
+title: "Fixing cgroup v2 memory.high Throttling and PSI Stalls"
 date: 2027-01-14 10:22:18 +0900
 category: "Systems & Networking"
 tags: ["Linux", "cgroups", "PSI", "Memory", "Kubernetes", "Performance"]
-verification_date: "2026-12-17"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://docs.kernel.org/admin-guide/cgroup-v2.html", "https://docs.kernel.org/accounting/psi.html"]
 ---
 
@@ -86,6 +86,12 @@ max by (id) (rate(container_memory_failures_total{failure_type="pgmajfault"}[5m]
 ```promql
 sum by (instance) (rate(node_pressure_memory_waiting_seconds_total[1m]))
 ```
+
+## When NOT to Set `MemoryHigh` Too Close or Too Far (Trade-offs)
+
+- **`MemoryHigh` below normal working set**: Setting `MemoryHigh` conservatively (e.g., 50% of `MemoryMax`) traps normal traffic in constant synchronous page reclaim, inflating p99 latency with zero OOM alerts.
+- **`MemoryHigh=infinity` on noisy-neighbor hosts**: Removing soft throttling altogether lets a single runaway batch job shoot straight into `memory.max` (`oom_kill`) with no early PSI warning window for `systemd-oomd` or load-shedding agents.
+- **Kernel/cgroup v1 compatibility**: `memory.high` and `memory.pressure` (PSI) require Linux `cgroup v2` (and `CONFIG_PSI=y`). On older cgroup v1 nodes, rely on `memory.limit_in_bytes` and runtime limits (`GOMEMLIMIT`, `--max-old-space-size`).
 
 ## References
 
