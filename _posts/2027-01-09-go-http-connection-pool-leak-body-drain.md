@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270109
 layout: post
-title: "Fixing Go net/http Connection Pool Leaks by Draining Response.Body and Tuning MaxIdleConnsPerHost"
+title: "Fixing Go net/http Pool Leaks: Body Drain & Transport"
 date: 2027-01-09 10:21:38 +0900
 category: "Systems & Networking"
 tags: ["Go", "HTTP", "ConnectionPool", "Networking", "TIME_WAIT", "Performance"]
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://pkg.go.dev/net/http", "https://pkg.go.dev/io#Discard"]
 ---
 
@@ -91,4 +91,10 @@ ss -tan state established '( dport = :8443 )' | wc -l
 curl -s "http://localhost:6060/debug/pprof/goroutine?debug=1" | head -n 5
 ```
 
-> Reference: [Go net/http Package Documentation (`Transport` & `MaxIdleConnsPerHost`)](https://pkg.go.dev/net/http) and [Go io.Discard Official Spec](https://pkg.go.dev/io#Discard) (2026-12-14 verified)
+## When NOT to Drain Unbounded Bodies (Trade-offs)
+
+- **Huge or malicious response payloads**: Calling `io.Copy(io.Discard, resp.Body)` on a 500 MiB download just to reuse a socket wastes network bandwidth and stalls the goroutine. Bound the drain with `io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))` (1 MiB) and let oversized bodies close cleanly.
+- **No `Timeout` on shared client**: Never share a custom `http.Client` with default `Timeout: 0` against external APIs; a single hung endpoint will exhaust goroutines across the entire service.
+- **HTTP/2 multiplexing note**: Over HTTP/2, Go multiplexes concurrent requests over fewer TCP sockets, so tuning `MaxIdleConnsPerHost` matters most for HTTP/1.1 upstreams.
+
+> Reference: [Go net/http Package Documentation (`Transport` & `MaxIdleConnsPerHost`)](https://pkg.go.dev/net/http) and [Go io.Discard Official Spec](https://pkg.go.dev/io#Discard) (2026-12-23 verified)

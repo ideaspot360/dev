@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270107
 layout: post
-title: "Resolving Envoy 503 UC upstream_reset_before_response_started Keep-Alive Races"
+title: "Fixing Envoy 503 UC upstream_reset Keep-Alive Races"
 date: 2027-01-07 10:15:42 +0900
 category: "Systems & Networking"
 tags: ["Envoy", "Istio", "HTTP", "KeepAlive", "503", "Networking"]
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://istio.io/latest/docs/reference/config/networking/destination-rule/", "https://www.envoyproxy.io/docs/envoy/latest/faq/configuration/timeouts"]
 ---
 
@@ -43,7 +43,9 @@ A frequent workaround is adding Istio `VirtualService` `retries` (`retryOn: rese
 
 The deterministic architectural fix is ensuring **Envoy always closes idle pooled connections before the upstream server does**:
 
-$$\text{Envoy } \text{idleTimeout} < \text{Upstream Application } \text{keepAliveTimeout}$$
+```text
+Envoy idleTimeout < Upstream Application keepAliveTimeout
+```
 
 ## Verified Fix: Aligning Istio DestinationRule and TCP Keepalive
 
@@ -93,4 +95,10 @@ kubectl exec -n prod deploy/api-gateway -c istio-proxy -- curl -s localhost:1500
 kubectl logs -n prod deploy/api-gateway -c istio-proxy --since=15m | grep "503 UC"
 ```
 
-> Reference: [Istio DestinationRule ConnectionPoolSettings Official Docs](https://istio.io/latest/docs/reference/config/networking/destination-rule/) and [Envoy Proxy Timeouts FAQ Official Guide](https://www.envoyproxy.io/docs/envoy/latest/faq/configuration/timeouts) (2026-12-14 verified)
+## When NOT to Rely on Timeout Tuning Alone (Trade-offs)
+
+- **Hard server crashes or OOMKills**: `503 UC` also fires when the upstream pod actually gets `SIGKILL`ed mid-request. Always correlate `upstream_reset_before_response_started` against pod restarts and `terminationGracePeriodSeconds` before assuming a keep-alive race.
+- **Unaligned `headersTimeout` in Node.js**: Setting `server.keepAliveTimeout = 65000` without raising `server.headersTimeout` strictly higher (`66000`) introduces a secondary race where headers time out prematurely.
+- **Non-idempotent retries**: Do not mask `503 UC` with blanket `retryOn: reset` on `POST`/`PATCH` endpoints without server-side idempotency keys.
+
+> Reference: [Istio DestinationRule ConnectionPoolSettings Official Docs](https://istio.io/latest/docs/reference/config/networking/destination-rule/) and [Envoy Proxy Timeouts FAQ Official Guide](https://www.envoyproxy.io/docs/envoy/latest/faq/configuration/timeouts) (2026-12-23 verified)

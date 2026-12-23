@@ -1,14 +1,14 @@
 ---
 date: 2027-01-04 10:36:22 +0900
 layout: post
-title: "Eliminating AWS Lambda Cold Start Latency Spikes with Provisioned Concurrency and SnapStart"
+title: "Fixing AWS Lambda Cold Starts: Provisioned vs SnapStart"
 category: Cloud & DevOps
 tags: [AWS Lambda, Cold Start, Provisioned Concurrency, SnapStart, Hyperplane ENI, Serverless, Troubleshooting]
 pair_id: "pair_20270104"
 fact_check_sources:
   - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
   - "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 An AWS Lambda-backed REST API normally responds in 45 milliseconds—until the first request after a quiet period or a sudden traffic burst hits `Init Duration: 4820.14 ms` in CloudWatch Logs, pushing client p99 latency past 5 seconds and triggering API Gateway `504` timeouts.
@@ -73,7 +73,15 @@ aws lambda invoke --function-name checkout-api:prod --payload '{}' /tmp/out.json
 aws logs tail /aws/lambda/checkout-api --since 5m --filter-pattern "REPORT"
 ```
 
-## 4. Summary
+## 4. When NOT to Use Provisioned Concurrency or SnapStart (Trade-offs)
+
+- **Cost vs. sporadic traffic**: Provisioned Concurrency bills continuously for idle warm environments even at 03:00 AM with zero requests. For spiky or low-frequency APIs, combine SnapStart (no idle compute fee) or trim package/SDK imports first.
+- **Snapshot-unsafe state under SnapStart**: Static random seeds, cached ephemeral IAM tokens, or pre-opened DB sockets created during `Init` can be cloned across multiple restored MicroVMs—always re-seed or re-establish uniqueness in `afterRestore` hooks.
+- **Unsupported runtimes / `$LATEST`**: SnapStart applies only to supported runtimes (Java, Python, .NET) on published versions/aliases, and cannot be combined with Provisioned Concurrency on the same version.
+
+*(Note: Feature constraints reflect AWS Lambda official documentation for Provisioned Concurrency and SnapStart.)*
+
+## 5. Summary
 
 1. Modern VPC-attached Lambdas use **Hyperplane ENIs**, so cold starts are driven by runtime/framework `Init Duration`, not VPC ENI creation.
 2. Use **Provisioned Concurrency** on a published alias (`prod`) for guaranteed zero-`Init` p99 latency, or **SnapStart** (published versions only, mutually exclusive with Provisioned Concurrency) to snapshot heavy runtimes like Java/Python/.NET.

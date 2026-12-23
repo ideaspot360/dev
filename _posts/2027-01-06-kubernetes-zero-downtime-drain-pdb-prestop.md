@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270106
 layout: post
-title: "Zero-Downtime Kubernetes Node Drains with PodDisruptionBudget and preStop Sleep Hooks"
+title: "Zero-Downtime Kubernetes Node Drains with PDB & preStop"
 date: 2027-01-06 10:18:34 +0900
 category: "Cloud & DevOps"
 tags: ["Kubernetes", "PodDisruptionBudget", "preStop", "ZeroDowntime", "EndpointSlice", "DevOps"]
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://kubernetes.io/docs/tasks/run-application/configure-pdb/", "https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/"]
 ---
 
@@ -101,4 +101,10 @@ kubectl get endpointslices -l kubernetes.io/service-name=order-api -n prod -w
 for i in $(seq 1 30); do curl -s -o /dev/null -w "%{http_code}\n" https://api.internal/healthz; sleep 1; done
 ```
 
-> Reference: [Kubernetes PodDisruptionBudget Official Guide](https://kubernetes.io/docs/tasks/run-application/configure-pdb/) and [Kubernetes Container Lifecycle Hooks Official Docs](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) (2026-12-14 verified)
+## When NOT to Use `maxUnavailable: 1` or Shell `preStop` (Trade-offs)
+
+- **Single-replica Deployments**: Setting `maxUnavailable: 1` on a 1-replica Deployment allows full downtime during drains; conversely, setting `minAvailable: 1` on a 1-replica Deployment **blocks `kubectl drain` indefinitely**.
+- **Distroless/scratch images**: `exec: ["sh", "-c", "sleep 10"]` fails when no shell exists inside the container image. Use native `lifecycle.preStop.sleep.seconds` on Kubernetes `1.29+` (feature gate/GA depending on minor version).
+- **Drain stalls during tight maintenance windows**: A large `preStop` sleep multiplied across hundreds of pods slows down node pool upgrades; size it just above worst-case `EndpointSlice`/ALB deregistration delay.
+
+> Reference: [Kubernetes PodDisruptionBudget Official Guide](https://kubernetes.io/docs/tasks/run-application/configure-pdb/) and [Kubernetes Container Lifecycle Hooks Official Docs](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) (2026-12-23 verified)

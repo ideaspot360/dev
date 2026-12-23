@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270105
 layout: post
-title: "Resolving gRPC HTTP/2 GOAWAY ENHANCE_YOUR_CALM and too_many_pings Keepalive Storms"
+title: "Fixing gRPC GOAWAY ENHANCE_YOUR_CALM too_many_pings"
 date: 2027-01-05 10:22:47 +0900
 category: "Systems & Networking"
 tags: ["gRPC", "HTTP2", "GOAWAY", "Keepalive", "Go", "Networking"]
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://pkg.go.dev/google.golang.org/grpc/keepalive", "https://grpc.io/docs/guides/keepalive/"]
 ---
 
@@ -112,4 +112,10 @@ tcpdump -i eth0 -nn port 9090 -c 20
 curl -s http://localhost:9102/metrics | grep -E "grpc_client_started_total|grpc_server_handled_total"
 ```
 
-> Reference: [gRPC Go Keepalive Package & EnforcementPolicy Documentation](https://pkg.go.dev/google.golang.org/grpc/keepalive) and [gRPC Core Keepalive User Guide](https://grpc.io/docs/guides/keepalive/) (2026-12-14 verified)
+## When NOT to Use Aggressive Client Keepalive (Trade-offs)
+
+- **Large multi-tenant fleets with uncoordinated servers**: Lowering `ClientParameters.Time` below the server's `EnforcementPolicy.MinTime` (default `5m` in `grpc-go`) triggers immediate `ENHANCE_YOUR_CALM` evictions and reconnect storms across every pod simultaneously.
+- **Public APIs or untrusted clients**: Do not set `EnforcementPolicy.MinTime` to `1s` or `PermitWithoutStream: true` on internet-facing servers—attackers can flood idle HTTP/2 `PING` frames and burn server CPU/bandwidth.
+- **Proxy layer mismatch**: When Envoy, Istio, or AWS NLB sits between client and server, ensure intermediate HTTP/2 idle timeouts and ping limits align with both endpoints.
+
+> Reference: [gRPC Go Keepalive Package & EnforcementPolicy Documentation](https://pkg.go.dev/google.golang.org/grpc/keepalive) and [gRPC Core Keepalive User Guide](https://grpc.io/docs/guides/keepalive/) (2026-12-23 verified)

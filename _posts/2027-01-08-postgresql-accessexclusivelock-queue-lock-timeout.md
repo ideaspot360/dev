@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270108
 layout: post
-title: "Preventing PostgreSQL AccessExclusiveLock Queue Blocking with lock_timeout and CONCURRENTLY"
+title: "Preventing PostgreSQL AccessExclusiveLock Queue Blocks"
 date: 2027-01-08 10:24:19 +0900
 category: "Database & Storage"
 tags: ["PostgreSQL", "AccessExclusiveLock", "lock_timeout", "Migration", "Database", "ZeroDowntime"]
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://www.postgresql.org/docs/current/explicit-locking.html", "https://www.postgresql.org/docs/current/sql-createindex.html"]
 ---
 
@@ -80,4 +80,10 @@ psql "$DATABASE_URL" -c "SELECT indexrelid::regclass, indisvalid, indisready FRO
 curl -s -o /dev/null -w "%{http_code}\n" https://api.internal/healthz
 ```
 
-> Reference: [PostgreSQL Official Docs - Explicit Locking (Lock Modes & Queues)](https://www.postgresql.org/docs/current/explicit-locking.html) and [CREATE INDEX CONCURRENTLY Official Spec](https://www.postgresql.org/docs/current/sql-createindex.html) (2026-12-14 verified)
+## When NOT to Use `CREATE INDEX CONCURRENTLY` Blindly (Trade-offs)
+
+- **Inside transactional migrations**: Flyway/Liquibase run migrations inside a transaction by default, causing `CREATE INDEX CONCURRENTLY` to fail outright. Explicitly disable transactional wrapping for that migration file.
+- **Silent `INVALID` indexes after failure**: If a concurrent build hits a duplicate unique key or gets cancelled mid-flight, PostgreSQL leaves an `INVALID` index (`indisvalid = false`) that still slows writes without helping reads—always check `pg_index` and clean up with `DROP INDEX CONCURRENTLY`.
+- **Two-phase wall-clock time**: `CONCURRENTLY` trades zero blocking for longer total build duration and extra CPU/I/O across two full table scans. On empty or brand-new tables, standard `CREATE INDEX` is faster and simpler.
+
+> Reference: [PostgreSQL Official Docs - Explicit Locking (Lock Modes & Queues)](https://www.postgresql.org/docs/current/explicit-locking.html) and [CREATE INDEX CONCURRENTLY Official Spec](https://www.postgresql.org/docs/current/sql-createindex.html) (2026-12-23 verified)
