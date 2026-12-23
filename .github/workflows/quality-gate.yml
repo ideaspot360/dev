@@ -1,0 +1,55 @@
+name: Dev Post Quality Gate
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "_posts/**/*.md"
+  pull_request:
+    paths:
+      - "_posts/**/*.md"
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate reserved posts (2026-12-23+)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          errors = []
+          for p in sorted(pathlib.Path("_posts").glob("*.md")):
+              if p.name < "2026-12-23":
+                  continue
+              text = p.read_text(encoding="utf-8")
+              parts = text.split("---", 2)
+              if len(parts) < 3:
+                  errors.append(f"{p.name}: missing YAML frontmatter")
+                  continue
+              fm, body = parts[1], parts[2]
+              m_title = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', fm, re.M)
+              title = m_title.group(1).strip() if m_title else ""
+              if len(title) > 85:
+                  errors.append(f"{p.name}: title too long ({len(title)} > 85): {title}")
+              body_no_code = re.sub(r"```[\s\S]*?```", " ", body)
+              body_no_inline = re.sub(r"`[^`\n]+`", " ", body_no_code)
+              if re.search(r"[가-힣]", body_no_inline):
+                  errors.append(f"{p.name}: Korean text leaked outside code block")
+              if "$$" in body_no_code:
+                  errors.append(f"{p.name}: unsupported LaTeX $$ block")
+              if not re.search(r"(When\s+NOT\s+to|Trade-?offs?|Failure\s+Conditions?)", body, re.I):
+                  errors.append(f"{p.name}: missing When NOT to / Trade-offs section")
+              if "vacuum_defer_cleanup_age" in body and not re.search(r"(removed|deprecated|eliminated|no longer)", body, re.I):
+                  errors.append(f"{p.name}: PG16 removed vacuum_defer_cleanup_age without notice")
+
+          if errors:
+              print("QUALITY GATE FAILED:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+          print("QUALITY GATE PASSED (all 2026-12-23+ posts verified)")
+          PY
