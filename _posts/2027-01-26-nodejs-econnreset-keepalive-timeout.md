@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving Node.js ECONNRESET and Socket Hang Up Errors Behind AWS ALB and Nginx"
+title: "Fixing Node.js ECONNRESET Behind AWS ALB and Nginx"
 date: 2027-01-26 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["nodejs", "econnreset", "alb", "nginx", "keepalive"]
 pair_id: pair_20270126
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://nodejs.org/api/http.html#serverkeepalivetimeout"
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html"
@@ -97,6 +97,12 @@ sum by (exported_service) (rate(nginx_ingress_controller_requests{status="502"}[
 1. Always order idle timeouts strictly from outside to inside: **ALB < Nginx < Node.js**.
 2. Remember Node.js defaults `server.keepAliveTimeout` to just **`5 seconds`**, which guarantees race conditions behind a 60-second ALB.
 3. Always set `server.headersTimeout` strictly higher than `server.keepAliveTimeout` (for example, `66000 ms` vs. `65000 ms`).
+
+## When NOT to Raise `keepAliveTimeout` Arbitrarily (Trade-offs)
+
+- **Memory-constrained pods with high client churn**: Keeping tens of thousands of idle sockets open for minutes increases kernel socket buffer and Node.js heap overhead. Align `keepAliveTimeout` just above the upstream idle timeout (e.g., `65s` for a `60s` ALB) instead of setting it to hours.
+- **Fast rolling deployments with short termination grace periods**: Long-lived idle sockets require proper `SIGTERM` draining (`server.close()` / `closeIdleConnections()` in Node.js 18.2+) so shutting-down pods exit promptly without dropping in-flight traffic.
+- **Forgetting `headersTimeout > keepAliveTimeout`**: Raising only `keepAliveTimeout` while leaving `headersTimeout` at its default (`60000 ms`) or lower can cause premature `408 Request Timeout` disconnects on reused sockets.
 
 ## References
 

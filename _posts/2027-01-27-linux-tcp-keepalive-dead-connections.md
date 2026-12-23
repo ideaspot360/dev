@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving Silent Dead TCP Connections with Linux TCP Keepalive Tuning"
+title: "Fixing Dead TCP Connections with Linux Keepalive Tuning"
 date: 2027-01-27 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["linux", "tcp", "keepalive", "sysctl", "networking"]
 pair_id: pair_20270127
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html"
   - "https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/usingkeepalive.html"
@@ -37,7 +37,9 @@ Linux controls dead-peer detection on idle TCP sockets with three `sysctl` param
 
 Using the official formula:
 
-$$\text{Total Time} = 7200 + (75 \times 9) = 7875 \text{ seconds (2 hours 11 minutes 15 seconds)}$$
+```text
+Total Time = 7200 + (75 * 9) = 7875 seconds (2 hours 11 minutes 15 seconds)
+```
 
 **Critical caveat**: Setting these kernel parameters does **not** automatically enable TCP keepalive on every socket. Keepalive is **opt-in**: the application or client library must explicitly enable `SO_KEEPALIVE` via `setsockopt()` on the socket. If a database driver or HTTP client disables `SO_KEEPALIVE`, tuning `sysctl` alone has no effect on that connection.
 
@@ -85,6 +87,12 @@ A sharp drop in permanently stuck `ESTABLISHED` connections after rolling out ke
 1. Linux default TCP keepalive takes **`7,875 seconds`** (`7200 + 75 × 9`) to detect a dead idle peer.
 2. Kernel keepalive tuning only applies to sockets that explicitly opt in via **`SO_KEEPALIVE`**.
 3. Tune `tcp_keepalive_time` comfortably below your cloud NAT gateway or firewall idle timeout (e.g., `60s` with `10s × 5` probes = `110s`), and verify active timers with `ss -to`.
+
+## When NOT to Tune TCP Keepalive Aggressively Globally (Trade-offs)
+
+- **Battery-sensitive mobile clients or metered cellular networks**: Frequent keepalive probes wake radios continuously and drain battery/data; keep global defaults conservative and apply shorter per-socket timers only on server-to-server links.
+- **High-latency or lossy WAN links during brief congestion**: Combining a very short `tcp_keepalive_time` with `probes = 1` or `2` tears down healthy connections during transient packet loss or GC pauses. Always retain multiple retry probes (e.g., `5`).
+- **Applications that do not enable `SO_KEEPALIVE`**: Modifying `sysctl` alone has zero effect on sockets that never opt in via `SO_KEEPALIVE`—verify actual timers with `ss -to` and prefer application-level heartbeats where exact framing control matters.
 
 ## References
 

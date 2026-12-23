@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving CORS Preflight OPTIONS Latency and Credential Wildcard Errors in Nginx and API Gateways"
+title: "Fixing CORS Preflight OPTIONS Latency and Credential Errors"
 date: 2027-01-24 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["cors", "http", "nginx", "preflight", "troubleshooting"]
 pair_id: pair_20270124
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
   - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age"
@@ -101,6 +101,12 @@ After rolling out `Access-Control-Max-Age: 7200` and short-circuiting `OPTIONS` 
 1. Never pair `Access-Control-Allow-Origin: *` with `Access-Control-Allow-Credentials: true`.
 2. Always validate incoming `Origin` values against an explicit allowlist and send `Vary: Origin`.
 3. Terminate `OPTIONS` preflight requests with `204 No Content` at the edge gateway and set `Access-Control-Max-Age` (remembering Chromium caps it at `7200` seconds and Firefox at `86400` seconds).
+
+## When NOT to Use Long `Access-Control-Max-Age` Values (Trade-offs)
+
+- **Actively rotating CORS allowlists or migrating API headers**: If you frequently revoke partner origins or change permitted `Access-Control-Allow-Headers`, a 2-hour (`7200s`) or 24-hour (`86400s`) browser preflight cache delays propagation until each client's cache expires. Keep `Max-Age` shorter (e.g., `300s`) during migrations.
+- **Sensitive cross-origin endpoints without an explicit `Origin` map**: Never echo `$http_origin` dynamically unless it matches a strict allowlist; combining reflected origins with `Access-Control-Allow-Credentials: true` exposes authenticated responses to arbitrary sites.
+- **Omitting `Vary: Origin` behind shared CDNs**: If a CDN caches responses across tenants without keying on `Origin`, serving one origin's CORS header to another breaks browsers intermittently.
 
 ## References
 

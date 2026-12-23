@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving gRPC DEADLINE_EXCEEDED (Status Code 4): Deadline Propagation and Context Cancellation"
+title: "Fixing gRPC DEADLINE_EXCEEDED (Code 4) Context Leaks"
 date: 2027-01-23 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["grpc", "http2", "microservices", "timeout", "troubleshooting"]
 pair_id: pair_20270123
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://grpc.io/docs/guides/deadlines/"
   - "https://grpc.io/docs/guides/status-codes/"
@@ -80,6 +80,12 @@ clamp_min(sum by (grpc_service, grpc_method) (rate(grpc_server_handled_total[5m]
 ```
 
 Alerting on rising `DeadlineExceeded` ratios per method—alongside verifying `ctx.Done()` propagation in distributed traces—catches downstream latency regressions and zombie RPC work before they cascade across the fleet.
+
+## When NOT to Propagate Caller Context Blindly (Trade-offs)
+
+- **Must-complete post-commit side effects**: Audit logs, outbox events, or compensating rollback transactions should **not** be abruptly canceled just because the client's HTTP/2 stream timed out right after a commit. Run those inside a detached context with its own bounded timeout (e.g., `context.WithoutCancel(ctx)` plus `context.WithTimeout` in Go 1.21+).
+- **Shared connection warmups or background cache refreshes**: Passing a short request deadline into a shared singleflight cache loader lets one impatient caller abort a refresh needed by dozens of concurrent requests.
+- **Non-idempotent retries on `DEADLINE_EXCEEDED`**: Because status code `4` may return even when the server already committed the write, never enable automatic retries without server-side idempotency keys.
 
 ## References
 

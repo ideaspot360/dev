@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Eliminating XSS Risks with Strict Content-Security-Policy (CSP): Nonces and 'strict-dynamic'"
+title: "Fixing Strict CSP Nonces and 'strict-dynamic' Violations"
 date: 2027-01-25 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["csp", "security", "xss", "http", "nginx"]
 pair_id: pair_20270125
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src"
   - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
@@ -80,6 +80,12 @@ Before switching to enforcing mode in production, deploy the identical directive
 1. Replace domain-based `script-src` allowlists with a **per-request cryptographic nonce** plus `'strict-dynamic'`.
 2. Remember that `'strict-dynamic'` makes CSP Level 3 browsers ignore host sources, scheme sources, `'self'`, and `'unsafe-inline'`.
 3. Roll out under `Content-Security-Policy-Report-Only` first, monitor violations, and always pair strict `script-src` with `object-src 'none'` and `base-uri 'none'`.
+
+## When NOT to Use Nonce-Based CSP Alone (Trade-offs)
+
+- **Static CDN-cached HTML pages**: If an edge cache serves the same HTML body to multiple users, the embedded nonce is reused across requests and loses its cryptographic protection. Use **SHA-256/384 script hashes** for immutable static HTML, or rewrite nonces dynamically at an edge worker.
+- **Legacy apps packed with inline event handlers (`onclick=`)**: Enabling `'strict-dynamic'` immediately blocks all inline attribute handlers and breaks UI flows unless you refactor them or run `Content-Security-Policy-Report-Only` first to inventory every violation.
+- **Mixing third-party non-nonce tags expecting allowlist fallback**: Under CSP Level 3, `'strict-dynamic'` instructs browsers to ignore host allowlists and `'self'`, so any external script without a nonce (or not loaded by a trusted parent script) will be blocked.
 
 ## References
 

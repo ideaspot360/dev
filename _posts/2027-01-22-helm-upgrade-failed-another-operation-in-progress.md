@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving Helm UPGRADE FAILED: another operation (install/upgrade/rollback) is in progress"
+title: "Fixing Helm UPGRADE FAILED: another operation in progress"
 date: 2027-01-22 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
 tags: ["helm", "kubernetes", "ci-cd", "troubleshooting", "devops"]
 pair_id: pair_20270122
-verification_date: "2026-12-20"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://helm.sh/docs/helm/helm_rollback/"
   - "https://helm.sh/docs/helm/helm_upgrade/"
@@ -87,6 +87,12 @@ sum by (namespace, release) (
 ```
 
 Alerting on repeated `pending_lock` failures quickly catches overly aggressive CI job timeouts that kill Helm clients before `--timeout` finishes cleanly.
+
+## When NOT to Delete Pending Secrets or Use `--atomic` Blindly (Trade-offs)
+
+- **While another CI pipeline is actively deploying**: Manually deleting a `pending-upgrade` Secret during a live run lets a second Helm process mutate the same cluster resources concurrently, causing manifest drift and broken hooks. Confirm the prior job is dead first.
+- **Large stateful charts with slow migration hooks**: Using `--atomic` with an overly short `--timeout` can roll back a release mid-schema-migration, leaving database tables in a newer schema than the restored application binary.
+- **Non-Secret storage backends**: When Helm runs with `--driver=sql` or `configmap`, deleting Kubernetes Secrets does nothing—inspect and clear the stuck release state in the configured backend instead.
 
 ## References
 
