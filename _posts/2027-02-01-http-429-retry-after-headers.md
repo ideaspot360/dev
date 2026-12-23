@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving HTTP 429 Too Many Requests: Retry-After Headers, Formats, and Safe Client Backoff"
+title: "Fixing HTTP 429 Loops with Retry-After and Jitter"
 date: 2027-02-01 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["http", "429", "ratelimit", "retry-after", "api"]
 pair_id: pair_20270201
-verification_date: "2026-12-22"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
   - "https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3"
@@ -84,6 +84,12 @@ API producers should always include `Retry-After` alongside `429` responses when
 1. Always parse **both** `Retry-After` formats defined by RFC 9110 §10.2.3: **`delay-seconds`** and **`HTTP-date`** (GMT/UTC).
 2. Guard against local clock skew (clamping past `HTTP-date` values to `0`) and cap synchronous waits with a strict maximum ceiling.
 3. Add **jitter** even when obeying `Retry-After` so hundreds of clients do not wake up simultaneously at the exact start of the next quota window.
+
+## When NOT to Block on `Retry-After` Synchronously (Trade-offs)
+
+- **User-facing HTTP request threads with short SLOs**: Sleeping for `Retry-After: 60` inside an API worker thread exhausts server concurrency and cascades `504` timeouts upstream. Return a fast fallback or enqueue the work onto an asynchronous queue when the delay exceeds your request budget.
+- **Non-idempotent requests without idempotency keys**: Even on `429`, verify the gateway rejected the request before execution; never retry ambiguous timeouts blindly on payment or mutation endpoints.
+- **Omitting an upper cap**: A misconfigured upstream server sending `Retry-After: 86400` will freeze clients for 24 hours unless you clamp the maximum sleep duration.
 
 ## References
 

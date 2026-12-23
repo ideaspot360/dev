@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Tuning MySQL InnoDB Buffer Pool Size and Hit Ratio to Eliminate Disk I/O Thrashing"
+title: "Tuning MySQL InnoDB Buffer Pool Size and Hit Ratio"
 date: 2027-02-03 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
 tags: ["mysql", "innodb", "buffer-pool", "performance", "database"]
 pair_id: pair_20270203
-verification_date: "2026-12-22"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool-resize.html"
   - "https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size"
@@ -81,6 +81,12 @@ After a restart, an empty buffer pool causes temporary cold-cache latency spikes
 1. Always scale **`innodb_buffer_pool_size`** up from its `128 MB` default to **`70%`–`80%` of RAM** on dedicated MySQL hosts.
 2. Keep each `innodb_buffer_pool_instances` partition at **`>= 1 GB`** to avoid unnecessary fragmentation.
 3. Alert when your Prometheus InnoDB buffer pool hit ratio falls below **`99%`**, and inspect `iowait` alongside slow queries before blindly buying larger disks.
+
+## When NOT to Set Buffer Pool to 75%–80% of RAM (Trade-offs)
+
+- **Co-located app + database hosts or small containers**: Allocating 75%–80% of host RAM when a web server, Redis, or heavy cron jobs share the same box starves the OS and triggers swapping or OOM kills. Reserve explicit memory for every co-located process (or keep MySQL at 40%–50% on shared hosts).
+- **High-connection OLTP servers with large per-thread buffers**: Hundreds of concurrent connections running complex sorts, joins, or temporary tables allocate memory **outside** the InnoDB buffer pool; size headroom from peak `max_connections` memory usage rather than idle RSS.
+- **Masking unindexed full table scans with more RAM**: If a single missing index causes 100 MB/s of sequential churn, enlarging the buffer pool only delays eviction—fix the query plan first.
 
 ## References
 

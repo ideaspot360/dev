@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Preventing Cascading Microservice Failures with the Bulkhead Pattern (Semaphore vs Thread Pool Isolation)"
+title: "Isolating Microservice Outages with Resilience4j Bulkheads"
 date: 2027-02-02 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
 tags: ["microservices", "resilience", "bulkhead", "resilience4j", "architecture"]
 pair_id: pair_20270202
-verification_date: "2026-12-22"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead"
   - "https://resilience4j.readme.io/docs/bulkhead"
@@ -88,6 +88,12 @@ Code-level bulkheads protect threads inside a single JVM, but extreme CPU or mem
 1. Never allow a single slow external dependency to consume your entire shared web server thread pool.
 2. Use **Semaphore Bulkheads** for lightweight/reactive concurrency caps and **Thread Pool Bulkheads** to isolate slow, blocking I/O.
 3. Combine Bulkheads with explicit timeouts, Circuit Breakers, and fail-fast fallbacks—and monitor `resilience4j_bulkhead_available_concurrent_calls` continuously.
+
+## When NOT to Use Thread Pool Bulkheads Everywhere (Trade-offs)
+
+- **Reactive / non-blocking pipelines (WebFlux, Netty)**: Offloading already non-blocking calls onto a separate `FixedThreadPoolBulkhead` adds unnecessary thread handoffs, context switching, and breaks thread-local propagation (MDC tracing, security context). Use a `SemaphoreBulkhead` instead.
+- **Low-latency CPU-bound micro-calls**: Allocating dedicated thread pools for dozens of tiny internal helpers wastes memory on thread stacks and increases GC pressure without meaningful fault-isolation benefits.
+- **Without timeouts or circuit breakers**: A bulkhead alone still leaves blocked threads pinned until the slow dependency finishes; always pair bulkheads with aggressive read timeouts and a circuit breaker.
 
 ## References
 

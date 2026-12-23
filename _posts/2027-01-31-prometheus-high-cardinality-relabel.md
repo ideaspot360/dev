@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving Prometheus High Cardinality Memory Explosions: TSDB Series Bloat and metric_relabel_configs"
+title: "Fixing Prometheus High Cardinality and TSDB OOMKills"
 date: 2027-01-31 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
 tags: ["prometheus", "monitoring", "tsdb", "cardinality", "devops"]
 pair_id: pair_20270131
-verification_date: "2026-12-22"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://prometheus.io/docs/prometheus/latest/configuration/configuration/#metric_relabel_configs"
 description: "Why unbounded Prometheus labels cause TSDB head series explosions and OOMKills, and how to stop ingestion bloat immediately with metric_relabel_configs."
@@ -88,6 +88,12 @@ Emergency `metric_relabel_configs` rules stop active bleeding, but keeping a lon
 1. Never put unbounded values (`user_id`, `client_ip`, `request_id`, raw UUID paths) in Prometheus labels.
 2. Use **`metric_relabel_configs`** (not `relabel_configs`) as an emergency pre-ingestion shield while fixing instrumentation at the source.
 3. Monitor **`prometheus_tsdb_head_series`** continuously and validate every YAML change with `promtool check config` before reloading.
+
+## When NOT to Rely on `action: labeldrop` Alone (Trade-offs)
+
+- **Stripping identifying labels on active counters or gauges**: Dropping a label that distinguishes two live series merges them into duplicate timestamps, causing silent sample drops (`out of order` or duplicate sample errors) and corrupting `rate()` calculations.
+- **Treating `metric_relabel_configs` as a permanent fix**: Post-scrape relabeling still forces Prometheus to allocate HTTP response buffers and burn regex CPU on every scrape interval; always remove the unbounded label at the application instrumentation source too.
+- **Dropping internal metrics**: Remember that `metric_relabel_configs` does not apply to automatically generated series such as `up`—fix scrape fan-out at the target discovery layer instead.
 
 ## References
 

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Debugging Linux Copy-on-Write (CoW) Memory Spikes During Redis BGSAVE and fork()"
+title: "Fixing Redis BGSAVE CoW Memory Spikes and THP Stalls"
 date: 2027-01-29 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["redis", "linux", "memory", "fork", "troubleshooting"]
 pair_id: pair_20270129
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://redis.io/docs/latest/operate/oss_and_stack/management/admin/"
   - "https://redis.io/docs/latest/commands/bgsave/"
@@ -78,6 +78,12 @@ A healthy fragmentation/overhead ratio stays close to `1.0`–`1.5` during idle 
 1. Always configure **`vm.overcommit_memory = 1`** on production Redis hosts so CoW `fork()` does not fail falsely with `ENOMEM`.
 2. Always disable **Transparent Huge Pages (THP)** (`[never]`) to eliminate `2 MB` CoW page-copy amplification and latency spikes.
 3. Reserve **30% to 50% RAM headroom** above `maxmemory` for write-heavy workloads, and verify `rdb_last_cow_size` via `redis-cli INFO persistence`.
+
+## When NOT to Run `BGSAVE` on the Primary Node (Trade-offs)
+
+- **Write-heavy primaries near 60%–70% of host RAM**: Even with `vm.overcommit_memory = 1` and THP disabled, heavy mutation rates during `BGSAVE` can still duplicate nearly 100% of active pages and trigger OOM kills. Offload RDB snapshots to a dedicated replica or scale RAM horizontally.
+- **Shared multi-tenant Linux hosts running memory-sensitive services**: Disabling THP globally via `/sys/kernel/mm/transparent_hugepage/enabled` may affect co-located JVM or analytical workloads that benefit from huge pages; isolate Redis onto dedicated nodes whenever possible.
+- **Ephemeral caches that require zero durability**: If losing cache entries on restart is acceptable, disabling RDB snapshots (`save ""`) avoids `fork()` CoW spikes altogether without risking memory exhaustion.
 
 ## References
 

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Diagnosing PostgreSQL Slow Queries with EXPLAIN (ANALYZE, BUFFERS): Seq Scan vs Index Only Scan"
+title: "Fixing Slow PostgreSQL Queries with EXPLAIN BUFFERS"
 date: 2027-01-30 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
 tags: ["postgresql", "explain", "sql", "indexing", "performance"]
 pair_id: pair_20270130
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://www.postgresql.org/docs/current/using-explain.html"
   - "https://www.postgresql.org/docs/current/indexes-index-only-scans.html"
@@ -82,6 +82,12 @@ On write-heavy order tables where `INSERT` and `UPDATE` operations constantly in
 1. Always run **`EXPLAIN (ANALYZE, BUFFERS)`** to inspect actual `8 KB` `shared hit` vs. `shared read` counts instead of relying on planner cost estimates.
 2. Use `INCLUDE (...)` covering indexes with `CREATE INDEX CONCURRENTLY` to unlock non-blocking **`Index Only Scan`** plans.
 3. If `Heap Fetches` stays high on an `Index Only Scan`, inspect autovacuum lag and update the Visibility Map with `VACUUM ANALYZE`.
+
+## When NOT to Create `INCLUDE` Covering Indexes Blindly (Trade-offs)
+
+- **Write-heavy OLTP tables with tiny read volume**: Every extra column packed into `INCLUDE (...)` enlarges the B-tree leaf pages, increases WAL volume, and forces more index page maintenance on every `INSERT` or non-HOT `UPDATE`.
+- **Running `EXPLAIN ANALYZE` on live `UPDATE`/`DELETE` statements**: Unlike plain `EXPLAIN`, `EXPLAIN ANALYZE` actually **executes** the query. Always wrap mutating queries in `BEGIN; ... ROLLBACK;` on staging (never run unguarded destructive analyses on production).
+- **Large wide `TEXT`/`JSONB` payloads**: Storing bulky columns inside an `INCLUDE` clause bloats memory usage and can evict hotter indexes from `shared_buffers`.
 
 ## References
 

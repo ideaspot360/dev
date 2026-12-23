@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Fixing Abrupt Kubernetes Pod Shutdowns: Graceful Termination with SIGTERM, preStop, and terminationGracePeriodSeconds"
+title: "Fixing Kubernetes SIGKILL 137 with preStop and SIGTERM"
 date: 2027-01-28 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
 tags: ["kubernetes", "sigterm", "sigkill", "prestop", "devops"]
 pair_id: pair_20270128
-verification_date: "2026-12-21"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination"
 description: "Why rolling updates in Kubernetes cause intermittent 502 errors and abrupt SIGKILL (Exit Code 137) shutdowns, and how to configure preStop hooks, SIGTERM handling, and terminationGracePeriodSeconds correctly."
@@ -80,6 +80,12 @@ sum by (namespace, pod) (kube_pod_container_status_terminated_reason{reason="Err
 1. `terminationGracePeriodSeconds` defaults to **`30s`** and is **shared** by both `preStop` and `SIGTERM` shutdown.
 2. Add a brief `preStop` hook (`sleep 5`–`10`) so endpoint removal propagates before the app stops accepting connections.
 3. Always run your application in **exec form** (or via `exec`) so `PID 1` actually receives `SIGTERM` instead of waiting silently for `SIGKILL`.
+
+## When NOT to Add Long `preStop` Delays Blindly (Trade-offs)
+
+- **Emergency rollback or crash recovery rollouts**: A 30–60 second `preStop` sleep multiplies total rollout time when rolling out pods sequentially (`maxUnavailable: 1`, `maxSurge: 0`), delaying incident mitigation. Keep `preStop` minimal (`5–10s`) to match actual endpoint propagation latency.
+- **Short-lived batch Jobs or CronJobs**: Batch pods that do not sit behind a Kubernetes `Service` or Ingress receive zero inbound traffic; adding a `preStop` sleep wastes compute and delays job completion.
+- **Apps that already fail `/readyz` on `SIGTERM` inside an explicit drain loop**: If your process sets readiness to `503` immediately on `SIGTERM` while keeping the listener open briefly before shutting down, avoid stacking redundant delays beyond what `kube-proxy` needs.
 
 ## References
 
