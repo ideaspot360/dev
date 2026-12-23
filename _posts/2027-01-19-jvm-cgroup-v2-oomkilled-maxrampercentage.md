@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "JVM Container OOMKilled (Exit Code 137) under cgroup v2: Sizing Heap and Direct Memory with -XX:MaxRAMPercentage"
+title: "Fixing JVM OOMKilled (Exit 137) on Kubernetes cgroup v2"
 date: 2027-01-19 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
 tags: ["kubernetes", "jvm", "oomkilled", "cgroup-v2", "troubleshooting"]
 pair_id: pair_20270119
-verification_date: "2026-12-18"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://kubernetes.io/docs/concepts/architecture/cgroups/"
   - "https://bugs.openjdk.org/browse/JDK-8230305"
@@ -84,6 +84,12 @@ If native or DirectByteBuffer growth still approaches the ceiling, enable `-XX:N
 ```
 
 Catching working-set creep above `85%` lets you tune `MaxDirectMemorySize` or Pod memory limits before the kernel enforces `Exit Code 137`.
+
+## When NOT to Rely on `MaxRAMPercentage=70.0` Alone (Trade-offs)
+
+- **Very small containers (`256 MiB–512 MiB` limits)**: Fixed JVM overheads (Metaspace, CodeCache, JIT compiler threads, GC structures) consume a much larger share of small limits; `70%` of `512 MiB` leaves only `~153 MiB` for all off-heap memory, which is often insufficient for Spring Boot or Netty apps. Use explicit `-Xmx` sizing or raise the container limit.
+- **JNI-heavy or off-heap analytics workloads**: Services using RocksDB, DuckDB, large `DirectByteBuffer` pools, or image/video native libraries allocate outside the Java Heap; cap native pools explicitly and drop `MaxRAMPercentage` to `40%–50%`.
+- **Latency-sensitive large heaps with unpredictable GC pacing**: Leaving `InitialRAMPercentage` unset can cause heap resize pauses during traffic spikes; pin `-XX:InitialRAMPercentage` alongside `-XX:MaxRAMPercentage` only after profiling actual working-set memory.
 
 ## References
 

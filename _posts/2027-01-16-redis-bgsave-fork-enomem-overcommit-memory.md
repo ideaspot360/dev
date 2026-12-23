@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270116
 layout: post
-title: "Resolving Redis BGSAVE fork() ENOMEM and MISCONF Write Blocks with vm.overcommit_memory"
+title: "Fixing Redis BGSAVE fork() ENOMEM and MISCONF Errors"
 date: 2027-01-16 10:24:11 +0900
 category: "Database & Storage"
 tags: ["Redis", "Linux", "BGSAVE", "ENOMEM", "Memory", "Database"]
-verification_date: "2026-12-18"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://redis.io/docs/latest/operate/oss_and_stack/management/admin/", "https://docs.kernel.org/mm/overcommit-accounting.html"]
 ---
 
@@ -83,6 +83,12 @@ min by (instance) (redis_rdb_last_bgsave_status)
 ```promql
 max by (instance) (redis_rdb_last_cow_size_bytes)
 ```
+
+## When NOT to Enable `vm.overcommit_memory = 1` Blindly (Trade-offs)
+
+- **Strictly memory-isolated multi-tenant hosts without cgroup limits**: With optimistic overcommit, the kernel permits allocations beyond physical RAM + swap, shifting failures from predictable `ENOMEM` at `fork()` time to late OOM kills targeting whichever process has the highest `oom_score_adj`.
+- **Under-provisioned hosts with zero swap and >80% Redis RAM usage**: If write bursts rewrite most keys during `BGSAVE`, CoW duplication can still double RSS and trigger the Linux OOM killer regardless of `overcommit_memory = 1`. Size `maxmemory` conservatively (≤70% of RAM for write-heavy workloads) or use a dedicated replica for RDB snapshots.
+- **Persistent-less ephemeral caches**: If Redis only holds reconstructible cache keys and you deliberately disable RDB (`save ""`) and AOF, `BGSAVE` never forks; tune `stop-writes-on-bgsave-error` accordingly only after disabling persistence explicitly.
 
 ## References
 

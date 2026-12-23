@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving SQLite SQLITE_BUSY (database is locked) with WAL Mode, busy_timeout, and BEGIN IMMEDIATE"
+title: "Fixing SQLite SQLITE_BUSY_SNAPSHOT with BEGIN IMMEDIATE"
 date: 2027-01-21 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
 tags: ["sqlite", "wal", "sqlite-busy", "concurrency", "troubleshooting"]
 pair_id: pair_20270121
-verification_date: "2026-12-20"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://www.sqlite.org/wal.html"
   - "https://www.sqlite.org/lang_transaction.html"
@@ -68,7 +68,7 @@ Update database transaction initialization from implicit deferred transactions t
      bal = conn.execute("SELECT bal FROM wallets WHERE id=?", (user_id,)).fetchone()[0]
 ```
 
-Keep write transactions as short as possible—never perform external HTTP calls or slow CPU work between `BEGIN IMMEDIATE` and `COMMIT`.
+Keep write transactions as short as possible—never perform external HTTP calls or slow CPU work between `BEGIN IMMEDIATE` and `COMMIT`. If your application still catches extended error code `517` (`SQLITE_BUSY_SNAPSHOT`), always execute an explicit `ROLLBACK` and retry the entire transaction from the start (in Go drivers, passing `_txlock=immediate` in the DSN enforces immediate locking consistently).
 
 Verify WAL mode, `busy_timeout`, and write-lock behavior directly with the `sqlite3` CLI and service health endpoint:
 
@@ -86,6 +86,12 @@ clamp_min(sum by (instance, op) (rate(app_sqlite_queries_total[5m])), 1)
 ```
 
 A drop in `SQLITE_BUSY_SNAPSHOT` errors to zero alongside bounded p99 write latency confirms that writers are cleanly serializing through `BEGIN IMMEDIATE` and `busy_timeout`.
+
+## When NOT to Use `BEGIN IMMEDIATE` on Every Transaction (Trade-offs)
+
+- **Read-only queries and reporting scans**: Starting read-only work with `BEGIN IMMEDIATE` needlessly acquires the single writer lock, serializing pure readers against genuine writers even though WAL mode allows unlimited concurrent reads.
+- **High-fan-out multi-writer workloads across hosts**: `BEGIN IMMEDIATE` only coordinates writers on a **single local host** with a shared POSIX filesystem; if multiple pods or servers need concurrent writes over network storage, migrate to PostgreSQL or a client-server database instead of forcing SQLite WAL over NFS.
+- **Long-running interactive transactions**: Holding the reserved write lock across user input or external API calls blocks every other writer until `busy_timeout` expires, turning rare snapshot conflicts into global write stalls.
 
 ## References
 

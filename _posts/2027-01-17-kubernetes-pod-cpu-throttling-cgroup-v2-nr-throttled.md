@@ -1,11 +1,11 @@
 ---
 pair_id: pair_20270117
 layout: post
-title: "Resolving Kubernetes Pod CPU Throttling (cpu.max and nr_throttled) Without Eliminating Limits Blindly"
+title: "Fixing Kubernetes CPU Throttling and nr_throttled Spikes"
 date: 2027-01-17 10:17:42 +0900
 category: "Cloud & DevOps"
 tags: ["Kubernetes", "Linux", "cgroups", "CPUThrottling", "Performance", "DevOps"]
-verification_date: "2026-12-18"
+verification_date: "2026-12-23"
 fact_check_sources: ["https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/", "https://docs.kernel.org/admin-guide/cgroup-v2.html"]
 ---
 
@@ -91,6 +91,12 @@ sum by (pod) (rate(container_cpu_cfs_throttled_periods_total[5m]))
 ```promql
 sum by (pod) (rate(container_cpu_cfs_throttled_seconds_total[5m]))
 ```
+
+## When NOT to Raise or Remove CPU Limits Blindly (Trade-offs)
+
+- **Shared multi-tenant nodes running untrusted or batch workloads**: Removing `limits.cpu` lets runaway loops, unbounded parallel builds, or retry storms saturate every physical core on the node and starve co-located latency-sensitive pods.
+- **Chargeback or strict quota environments (`ResourceQuota`)**: Namespaces enforcing `limits.cpu` quotas require explicit ceilings for predictable capacity planning and cost attribution.
+- **Workloads that are actually CPU-saturated rather than burst-clipped**: If container CPU usage consistently equals `limits.cpu` (`nr_throttled / nr_periods ≈ 100%` alongside high utilization), raising the limit only masks a scaling bottleneck—scale replicas horizontally or profile hot code paths instead.
 
 ## References
 

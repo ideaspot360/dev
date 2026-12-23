@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Solving epoll Thundering Herd in Multi-Worker Linux Servers: EPOLLEXCLUSIVE vs SO_REUSEPORT"
+title: "Fixing epoll Thundering Herd: EPOLLEXCLUSIVE vs SO_REUSEPORT"
 date: 2027-01-20 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
 tags: ["linux", "epoll", "networking", "kernel", "performance"]
 pair_id: pair_20270120
-verification_date: "2026-12-18"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
   - "https://man7.org/linux/man-pages/man7/socket.7.html"
@@ -78,6 +78,12 @@ clamp_min(sum by (instance) (rate(nginx_connections_accepted[1m])), 1)
 ```
 
 A sudden spike in context switches per accepted connection signals either missing `EPOLLEXCLUSIVE` support on an older kernel/container base image or accidental `accept_mutex` contention.
+
+## When NOT to Use `EPOLLEXCLUSIVE` Alone (Trade-offs)
+
+- **Multi-queue NIC RSS scaling at extreme packet rates**: Because `EPOLLEXCLUSIVE` preserves a single shared listening socket and accept queue, lock contention on that single listener can still bottleneck above tens of thousands of connections per second per host. Use `SO_REUSEPORT` (paired with graceful drain or eBPF `SO_REUSEPORT` steering) when per-core accept queues are required.
+- **Mixed exclusive and non-exclusive workers**: Registering the same listening fd with `EPOLLEXCLUSIVE` in only a subset of workers still wakes every non-exclusive worker on each event; every worker must opt in uniformly.
+- **Unmodified legacy kernels (`< Linux 4.5`)**: Older kernels reject `EPOLLEXCLUSIVE` with `EINVAL`; guard the flag behind a runtime kernel check or compile-time fallback.
 
 ## References
 

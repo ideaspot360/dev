@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Resolving Elasticsearch ClusterBlockException FORBIDDEN/12 (flood_stage 95% read_only_allow_delete)"
+title: "Fixing Elasticsearch FORBIDDEN/12 flood_stage Read-Only Blocks"
 date: 2027-01-18 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
 tags: ["elasticsearch", "troubleshooting", "disk-watermark", "flood-stage", "observability"]
 pair_id: pair_20270118
-verification_date: "2026-12-18"
+verification_date: "2026-12-23"
 fact_check_sources:
   - "https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-cluster.html#disk-based-shard-allocation"
   - "https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-blocks.html"
@@ -41,7 +41,7 @@ Elasticsearch's `DiskThresholdMonitor` enforces three progressive thresholds acr
 Two mechanics trap engineers during an outage:
 
 1. **Tombstone Trap (`_delete_by_query`)**: Deleting individual documents marks them as deleted in `.liv` bitsets rather than freeing OS disk blocks immediately. Disk usage stays above `95%` (or temporarily spikes during Lucene segment merges).
-2. **Sticky Block Metadata**: In Elasticsearch 6.x and clusters where cluster-state metadata was persisted before disk recovery, freeing space below `90%` does not automatically clear `index.blocks.read_only_allow_delete` on every index (and on multi-TB volumes, `5%` free can still equal `400 GB`, triggering premature locks).
+2. **Version-Dependent Auto-Release (`7.4` vs `8.x`/`9.x`)**: In **Elasticsearch 8.x and 9.x** (and later 7.x releases), the flood-stage `read_only_allow_delete` block is automatically released once disk usage drops below the `high` watermark (`90%`). However, in **Elasticsearch 7.4 and earlier**—or whenever nodes remain above the `high` watermark—the block stays stuck until you explicitly reset `index.blocks.read_only_allow_delete` via `_settings`. On multi-TB volumes, `5%` free can still equal `400 GB`, triggering premature locks.
 
 ## Wrong Fix vs. Production Fix
 
@@ -117,6 +117,12 @@ Finally, verify write readiness with a test document index (`POST /app-logs-test
 ```
 
 Alerting at `82%` (ahead of the `85%` low watermark) gives ILM (Index Lifecycle Management) rollover and volume expansion enough lead time before `FORBIDDEN/12` ever blocks production writes.
+
+## When NOT to Clear `read_only_allow_delete` or Raise Watermarks Blindly (Trade-offs)
+
+- **Before disk usage is genuinely below the `high` watermark**: Clearing the block while a node is still at `94%–98%` full only lets ingestion push the filesystem to `100%`, risking shard corruption and unrecoverable JVM failures—or immediately re-triggering `FORBIDDEN/12`.
+- **On nodes with intentional administrative read-only blocks**: Avoid blindly running `PUT /_all/_settings` with `read_only_allow_delete: null` if certain cold/frozen indices were locked on purpose; target only the affected indices whenever possible.
+- **Byte-based watermarks on heterogeneous clusters**: If data nodes have mixed disk sizes (e.g., `500 GB` hot nodes and `8 TB` warm nodes), a cluster-wide `300gb` low watermark can instantly block allocation on smaller nodes; use separate node tiers or percentages on uniform volumes.
 
 ## References
 
