@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 When a CI/CD runner is killed mid-run by a spot-instance preemption or a cancelled GitHub Actions workflow, subsequent `terraform plan` and `terraform apply` runs immediately fail with `Error acquiring the state lock` and `ConditionalCheckFailedException`. Even though no deployment is running anymore, the remote backend refuses every operation until the orphaned lock is safely cleared.
 
-> 출처: HashiCorp Terraform 공식 문서 S3 Backend (`use_lockfile`) 및 `force-unlock` (https://developer.hashicorp.com/terraform/language/backend/s3)
+> Reference: HashiCorp Terraform Official Docs S3 Backend (`use_lockfile`) and `force-unlock` (https://developer.hashicorp.com/terraform/language/backend/s3)
 
 ```text
 Error: Error acquiring the state lock

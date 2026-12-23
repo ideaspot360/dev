@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 A multi-stage `Dockerfile` builds in 12 seconds on a developer's laptop, yet takes 11 minutes on every single GitHub Actions pull request. Inspecting the workflow logs reveals that `npm ci`, `pip install`, or `go mod download` re-downloads hundreds of megabytes of packages from scratch on every ephemeral runner, even when `package-lock.json` did not change.
 
-> 출처: Docker 공식 문서 `GitHub Actions cache` 및 `Optimize cache usage in builds` (https://docs.docker.com/build/cache/backends/gha/)
+> Reference: Docker Official Docs `GitHub Actions cache` and `Optimize cache usage in builds` (https://docs.docker.com/build/cache/backends/gha/)
 
 ```text
 #12 [builder 4/6] RUN npm ci

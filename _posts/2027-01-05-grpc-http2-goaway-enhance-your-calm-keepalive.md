@@ -112,4 +112,4 @@ tcpdump -i eth0 -nn port 9090 -c 20
 curl -s http://localhost:9102/metrics | grep -E "grpc_client_started_total|grpc_server_handled_total"
 ```
 
-> 출처: [gRPC Go Keepalive Package & EnforcementPolicy Documentation](https://pkg.go.dev/google.golang.org/grpc/keepalive) 및 [gRPC Core Keepalive User Guide](https://grpc.io/docs/guides/keepalive/) (2026-12-14 실측 검증)
+> Reference: [gRPC Go Keepalive Package & EnforcementPolicy Documentation](https://pkg.go.dev/google.golang.org/grpc/keepalive) and [gRPC Core Keepalive User Guide](https://grpc.io/docs/guides/keepalive/) (2026-12-14 verified)

@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 When you place PgBouncer in front of PostgreSQL using `pool_mode = transaction` to handle thousands of concurrent application connections, queries often fail immediately in production with `ERROR: prepared statement "s1" already exists` or `ERROR: prepared statement "lrupsc_1_0" does not exist`. Everything worked against a direct PostgreSQL port in local development, yet breaks under PgBouncer.
 
-> 출처: PgBouncer 공식 문서 `max_prepared_statements` 설정 명세 (https://www.pgbouncer.org/config.html#max_prepared_statements)
+> Reference: PgBouncer Official Docs `max_prepared_statements` Configuration Reference (https://www.pgbouncer.org/config.html#max_prepared_statements)
 
 ```text
 psycopg.errors.DuplicatePreparedStatement: prepared statement "_pg3_0" already exists

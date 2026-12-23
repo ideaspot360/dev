@@ -101,4 +101,4 @@ kubectl get endpointslices -l kubernetes.io/service-name=order-api -n prod -w
 for i in $(seq 1 30); do curl -s -o /dev/null -w "%{http_code}\n" https://api.internal/healthz; sleep 1; done
 ```
 
-> 출처: [Kubernetes PodDisruptionBudget 공식 가이드](https://kubernetes.io/docs/tasks/run-application/configure-pdb/) 및 [Kubernetes Container Lifecycle Hooks 공식 문서](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) (2026-12-14 실측 검증)
+> Reference: [Kubernetes PodDisruptionBudget Official Guide](https://kubernetes.io/docs/tasks/run-application/configure-pdb/) and [Kubernetes Container Lifecycle Hooks Official Docs](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) (2026-12-14 verified)

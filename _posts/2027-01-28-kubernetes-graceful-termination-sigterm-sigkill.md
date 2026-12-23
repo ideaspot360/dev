@@ -83,4 +83,4 @@ sum by (namespace, pod) (kube_pod_container_status_terminated_reason{reason="Err
 
 ## References
 
-- [출처: Kubernetes Official Docs — Pod Termination Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
+- [Reference: Kubernetes Official Docs — Pod Termination Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)

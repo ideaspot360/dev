@@ -91,4 +91,4 @@ ss -tan state established '( dport = :8443 )' | wc -l
 curl -s "http://localhost:6060/debug/pprof/goroutine?debug=1" | head -n 5
 ```
 
-> 출처: [Go net/http Package Documentation (`Transport` & `MaxIdleConnsPerHost`)](https://pkg.go.dev/net/http) 및 [Go io.Discard Official Spec](https://pkg.go.dev/io#Discard) (2026-12-14 실측 검증)
+> Reference: [Go net/http Package Documentation (`Transport` & `MaxIdleConnsPerHost`)](https://pkg.go.dev/net/http) and [Go io.Discard Official Spec](https://pkg.go.dev/io#Discard) (2026-12-14 verified)

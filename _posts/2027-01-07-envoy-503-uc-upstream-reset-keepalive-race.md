@@ -93,4 +93,4 @@ kubectl exec -n prod deploy/api-gateway -c istio-proxy -- curl -s localhost:1500
 kubectl logs -n prod deploy/api-gateway -c istio-proxy --since=15m | grep "503 UC"
 ```
 
-> 출처: [Istio DestinationRule ConnectionPoolSettings 공식 문서](https://istio.io/latest/docs/reference/config/networking/destination-rule/) 및 [Envoy Proxy Timeouts FAQ 공식 가이드](https://www.envoyproxy.io/docs/envoy/latest/faq/configuration/timeouts) (2026-12-14 실측 검증)
+> Reference: [Istio DestinationRule ConnectionPoolSettings Official Docs](https://istio.io/latest/docs/reference/config/networking/destination-rule/) and [Envoy Proxy Timeouts FAQ Official Guide](https://www.envoyproxy.io/docs/envoy/latest/faq/configuration/timeouts) (2026-12-14 verified)

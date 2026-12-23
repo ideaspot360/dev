@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 A routine `ALTER TABLE orders ADD COLUMN ...` migration hangs indefinitely in PostgreSQL, and within seconds dozens of production `SELECT` and `UPDATE` queries pile up behind it until the entire API stalls. When you inspect `pg_stat_activity`, the blocking PID is not executing a heavy query at all—its state is simply `idle in transaction`, left open for 45 minutes by an application bug or a paused debugger.
 
-> 출처: PostgreSQL 공식 문서 `idle_in_transaction_session_timeout` (https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT)
+> Reference: PostgreSQL Official Docs `idle_in_transaction_session_timeout` (https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT)
 
 ```text
 FATAL:  terminating connection due to idle-in-transaction timeout

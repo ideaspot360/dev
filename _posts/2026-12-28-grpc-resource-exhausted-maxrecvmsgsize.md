@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 A gRPC microservice works flawlessly in staging for months, then suddenly fails in production when a batch endpoint returns a larger Protobuf payload. Instead of a timeout or HTTP `413`, callers receive `code = ResourceExhausted` with `grpc: received message larger than max (6291456 vs. 4194304)`.
 
-> 출처: gRPC-Go 공식 문서 `MaxRecvMsgSize` 및 `MaxCallRecvMsgSize` (https://pkg.go.dev/google.golang.org/grpc#MaxRecvMsgSize)
+> Reference: gRPC-Go Official Docs `MaxRecvMsgSize` and `MaxCallRecvMsgSize` (https://pkg.go.dev/google.golang.org/grpc#MaxRecvMsgSize)
 
 ```text
 rpc error: code = ResourceExhausted desc = grpc: received message larger than max (6291456 vs. 4194304)

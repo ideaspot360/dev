@@ -1,7 +1,7 @@
 ---
 date: 2026-12-23 09:47:23 +0900
 layout: post
-title: "Preventing Go Container OOMKilled (Exit Code 137) with GOMEMLIMIT, GOGC, and cgroup v2 memory.max"
+title: "Preventing Go OOMKilled (137) with GOMEMLIMIT and cgroup v2"
 category: Cloud & DevOps
 tags: [Go, GOMEMLIMIT, GOGC, Kubernetes, OOMKilled, cgroupv2, Garbage Collection, Troubleshooting]
 pair_id: "pair_20261223"
@@ -9,12 +9,12 @@ fact_check_sources:
   - "https://pkg.go.dev/runtime#hdr-Environment_Variables"
   - "https://tip.golang.org/doc/gc-guide"
   - "https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 Go microservices running inside Kubernetes often crash with `OOMKilled` (`Exit Code 137`) during traffic spikes even when `pprof` heap profiles look normal seconds before the crash. No panic stacktrace is written to stdout because the Linux kernel terminates the process abruptly with `SIGKILL`.
 
-> 출처: Go 공식 GC 가이드(https://tip.golang.org/doc/gc-guide) 및 Linux 커널 cgroup v2 공식 문서(https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files)
+> Reference: Go Official GC Guide(https://tip.golang.org/doc/gc-guide) and Linux kernel cgroup v2 Official Docs(https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files)
 
 ```text
 State:          Terminated
@@ -97,7 +97,15 @@ kubectl exec -it deploy/api-server -- printenv GOMEMLIMIT
 kubectl top pod -l app=api-server
 ```
 
-## 4. Summary
+## 4. When NOT to Rely on `GOMEMLIMIT` (Failure Conditions & Trade-offs)
+
+- **True memory leaks (unbounded goroutines or global maps)**: `GOMEMLIMIT` only asks the GC to work harder. If `live_heap` legitimately exceeds `420 MiB`, Go enters near-continuous GC cycles (`CPU thrashing`), driving p99 latency through the roof before the kernel still sends `SIGKILL`.
+- **Heavy Cgo or mmap allocations**: Memory allocated by C libraries (`libvips`, `sqlite3`, OpenSSL) or read-only file mappings is invisible to the Go garbage collector and counts against `memory.max`. Leave **30%+ headroom** instead of 15-20% in Cgo-heavy services.
+- **Unmonitored `GOGC=off`**: Disabling `GOGC` forces all GC triggering onto `GOMEMLIMIT`. Without alerting on `go_gc_duration_seconds` and CPU throttling, a slow leak turns into a silent outage.
+
+*(Note: Diagnostic commands and Kubernetes YAML snippets in this article are based on Go official GC documentation and Linux kernel cgroup v2 specifications, not a live production cluster trace.)*
+
+## 5. Summary
 
 1. Go's `GOGC=100` scales relative to live heap, not container limits.
 2. Always pair `GOGC=100` with `GOMEMLIMIT` set to roughly `80%` of Kubernetes `resources.limits.memory` (`420MiB` for `512Mi`).

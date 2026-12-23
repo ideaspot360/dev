@@ -81,5 +81,5 @@ A healthy fragmentation/overhead ratio stays close to `1.0`–`1.5` during idle 
 
 ## References
 
-- [출처: Redis Official Docs — Administration (overcommit_memory & THP)](https://redis.io/docs/latest/operate/oss_and_stack/management/admin/)
-- [출처: Redis Official Docs — BGSAVE Command](https://redis.io/docs/latest/commands/bgsave/)
+- [Reference: Redis Official Docs — Administration (overcommit_memory & THP)](https://redis.io/docs/latest/operate/oss_and_stack/management/admin/)
+- [Reference: Redis Official Docs — BGSAVE Command](https://redis.io/docs/latest/commands/bgsave/)

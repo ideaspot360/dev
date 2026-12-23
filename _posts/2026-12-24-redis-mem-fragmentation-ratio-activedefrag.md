@@ -1,7 +1,7 @@
 ---
 date: 2026-12-24 10:18:42 +0900
 layout: post
-title: "Resolving High Redis mem_fragmentation_ratio Without Restarting: jemalloc Purge and activedefrag Tuning"
+title: "Fixing Redis mem_fragmentation_ratio Without Restarting"
 category: Database & Storage
 tags: [Redis, jemalloc, mem_fragmentation_ratio, activedefrag, Memory Fragmentation, Troubleshooting, DevOps]
 pair_id: "pair_20261224"
@@ -9,12 +9,12 @@ fact_check_sources:
   - "https://redis.io/docs/latest/commands/info/"
   - "https://redis.io/docs/latest/commands/memory-purge/"
   - "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
-verification_date: "2026-12-14"
+verification_date: "2026-12-23"
 ---
 
 Production Redis nodes often trigger host-level OS memory alerts even when `used_memory` inside Redis looks completely healthy. You delete millions of expired session keys or flush a temporary cache prefix, expecting RSS to drop immediately—yet `used_memory_rss` remains pinned at `14 GB` while `used_memory` is only `4.5 GB`.
 
-> 출처: Redis 공식 문서 `INFO memory` 및 `MEMORY PURGE` (https://redis.io/docs/latest/commands/memory-purge/)
+> Reference: Redis Official Docs `INFO memory` and `MEMORY PURGE` (https://redis.io/docs/latest/commands/memory-purge/)
 
 ```text
 # INFO memory
@@ -97,7 +97,15 @@ redis-cli MEMORY STATS
 ps -o pid,rss,vsz,comm -p $(pgrep redis-server)
 ```
 
-## 4. Summary
+## 4. When NOT to Enable `activedefrag` (Failure Conditions & Trade-offs)
+
+- **Non-`jemalloc` builds or `libc` allocator**: Check `INFO memory` for `mem_allocator`. If Redis was compiled with `libc` malloc, `MEMORY PURGE` is a `NOOP` and `activedefrag` is unavailable.
+- **Fragmentation below `1.0` (OS swapping)**: A ratio under `1.0` means physical RAM is exhausted and pages are swapped to disk. Running `activedefrag` in that state adds latency and worsens stalls—fix the host memory shortage first.
+- **CPU-saturated primaries**: Active defragmentation runs on Redis's main event loop. On single-core or CPU-pinned instances already above 80% CPU utilization, lower `active-defrag-cycle-max` or schedule `MEMORY PURGE` during off-peak hours.
+
+*(Note: Commands and thresholds follow Redis official `INFO memory`, `MEMORY PURGE`, and memory optimization documentation.)*
+
+## 5. Summary
 
 1. `mem_fragmentation_ratio > 1.5` means `jemalloc` is holding physical pages (`used_memory_rss`) that Redis no longer logically uses (`used_memory`).
 2. `mem_fragmentation_ratio < 1.0` indicates dangerous OS disk swapping rather than fragmentation.

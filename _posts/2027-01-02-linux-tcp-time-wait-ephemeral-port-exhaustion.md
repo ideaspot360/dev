@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 High-throughput API gateways, Nginx reverse proxies, and load generators often hit a wall around 450-500 requests per second to a single upstream IP:port. Outbound `connect()` calls suddenly fail with `EADDRNOTAVAIL` (`Cannot assign requested address`), even though CPU, memory, and file descriptors (`ulimit -n`) still have plenty of headroom.
 
-> 출처: Linux 커널 공식 문서 `ip-sysctl.rst` (https://docs.kernel.org/networking/ip-sysctl.html) 및 `connect(2)` 매뉴얼
+> Reference: Linux kernel Official Docs `ip-sysctl.rst` (https://docs.kernel.org/networking/ip-sysctl.html) and `connect(2)` manual
 
 ```text
 connect(2) failed (99: Cannot assign requested address) while connecting to upstream, client: 127.0.0.1, server: gateway.internal, upstream: "http://10.0.2.15:8080/v1/items"

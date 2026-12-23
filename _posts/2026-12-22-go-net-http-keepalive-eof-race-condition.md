@@ -16,7 +16,7 @@ Intermittent `EOF` and `read: connection reset by peer` errors in Go microservic
 
 In almost every production case involving AWS Application Load Balancers (ALB), Nginx, or Envoy in front of an HTTP/1.1 backend, the root cause is a **Keep-Alive idle timeout race** between the Go client's `http.Transport` and the server-side proxy.
 
-> 출처: Go 표준 라이브러리 `net/http` 공식 문서(https://pkg.go.dev/net/http#Transport) 및 AWS Elastic Load Balancing 공식 문서(https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#connection-idle-timeout)
+> Reference: Go standard library `net/http` Official Docs(https://pkg.go.dev/net/http#Transport) and AWS Elastic Load Balancing Official Docs(https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#connection-idle-timeout)
 
 ## 1. Why the Idle Timeout Race Happens
 

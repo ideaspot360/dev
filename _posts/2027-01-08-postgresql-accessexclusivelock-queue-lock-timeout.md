@@ -80,4 +80,4 @@ psql "$DATABASE_URL" -c "SELECT indexrelid::regclass, indisvalid, indisready FRO
 curl -s -o /dev/null -w "%{http_code}\n" https://api.internal/healthz
 ```
 
-> 출처: [PostgreSQL 공식 문서 - Explicit Locking (Lock Modes & Queues)](https://www.postgresql.org/docs/current/explicit-locking.html) 및 [CREATE INDEX CONCURRENTLY 공식 스펙](https://www.postgresql.org/docs/current/sql-createindex.html) (2026-12-14 실측 검증)
+> Reference: [PostgreSQL Official Docs - Explicit Locking (Lock Modes & Queues)](https://www.postgresql.org/docs/current/explicit-locking.html) and [CREATE INDEX CONCURRENTLY Official Spec](https://www.postgresql.org/docs/current/sql-createindex.html) (2026-12-14 verified)

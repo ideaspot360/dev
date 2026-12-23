@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 A Kubernetes deployment succeeds at 09:00 AM, passes every readiness check, and runs smoothly all day—until a horizontal autoscaler scales out new pods at 10:00 PM and every new pod immediately gets stuck in `ErrImagePull` and `ImagePullBackOff`. Nothing changed in the container image tag or IAM policy, yet `kubelet` rejects every pull with `401 Unauthorized` or `authorization token has expired`.
 
-> 출처: AWS ECR 공식 문서 `Private registry authentication` (https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html) 및 Kubernetes Kubelet Credential Provider 공식 문서
+> Reference: AWS ECR Official Docs `Private registry authentication` (https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html) and Kubernetes Kubelet Credential Provider Official Docs
 
 ```text
 Warning  Failed     18s (x3 over 49s)  kubelet  Failed to pull image "123456789012.dkr.ecr.ap-northeast-2.amazonaws.com/orders-api:v2.4.1": rpc error: code = Unknown desc = failed to pull and unpack image: failed to resolve reference: unexpected status from HEAD request: 401 Unauthorized

@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 Every time you deploy a new version of a microservice via `kubectl rollout` or scale down an HPA replica set, monitoring dashboards spike with transient `502 Bad Gateway` or `connect: connection refused` errors for 3 to 5 seconds. The new pods are healthy and the old pods exited cleanly with `Exit Code 0`, yet live customer traffic was dropped mid-deploy.
 
-> 출처: Kubernetes 공식 문서 `Pod Lifecycle (Pod Termination)` 및 `Container Lifecycle Hooks` (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
+> Reference: Kubernetes Official Docs `Pod Lifecycle (Pod Termination)` and `Container Lifecycle Hooks` (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
 
 ```text
 [error] 24#24: *91842 connect() failed (111: Connection refused) while connecting to upstream, client: 10.244.3.1, server: api.example.internal, request: "POST /v1/checkout HTTP/1.1", upstream: "http://10.244.2.47:8080/v1/checkout"

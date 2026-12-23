@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 Node.js services running inside Kubernetes or Docker containers with Linux `cgroup v2` memory limits (`memory.max`) often fail in two confusing ways: either V8 crashes mid-request with `FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory`, or the pod vanishes silently with `OOMKilled` (`Exit Code 137`) before V8 ever throws an exception.
 
-> 출처: Node.js 공식 CLI 문서 `--max-old-space-size` (https://nodejs.org/api/cli.html#--max-old-space-sizesize-in-mib) 및 `process.memoryUsage()` 명세
+> Reference: Node.js Official CLI Docs `--max-old-space-size` (https://nodejs.org/api/cli.html#--max-old-space-sizesize-in-mib) and `process.memoryUsage()` specification
 
 ```text
 <--- Last few GCs --->

@@ -83,4 +83,4 @@ dmesg -T | grep "pids controller" | tail -n 5
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/actuator/health
 ```
 
-> 출처: [systemd.resource-control 공식 매뉴얼 (`TasksMax=`)](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html) 및 [Linux Kernel cgroup v2 (`pids` Controller) 공식 문서](https://docs.kernel.org/admin-guide/cgroup-v2.html) (2026-12-14 실측 검증)
+> Reference: [systemd.resource-control Official Manual (`TasksMax=`)](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html) and [Linux Kernel cgroup v2 (`pids` Controller) Official Docs](https://docs.kernel.org/admin-guide/cgroup-v2.html) (2026-12-14 verified)

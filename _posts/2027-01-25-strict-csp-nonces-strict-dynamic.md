@@ -83,5 +83,5 @@ Before switching to enforcing mode in production, deploy the identical directive
 
 ## References
 
-- [출처: MDN Web Docs — Content-Security-Policy: script-src directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src)
-- [출처: MDN Web Docs — Content Security Policy (CSP) Guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
+- [Reference: MDN Web Docs — Content-Security-Policy: script-src directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src)
+- [Reference: MDN Web Docs — Content Security Policy (CSP) Guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)

@@ -85,5 +85,5 @@ On write-heavy order tables where `INSERT` and `UPDATE` operations constantly in
 
 ## References
 
-- [출처: PostgreSQL Official Docs — Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
-- [출처: PostgreSQL Official Docs — Index-Only Scans](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)
+- [Reference: PostgreSQL Official Docs — Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
+- [Reference: PostgreSQL Official Docs — Index-Only Scans](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)

@@ -88,5 +88,5 @@ A sharp drop in permanently stuck `ESTABLISHED` connections after rolling out ke
 
 ## References
 
-- [출처: Linux Kernel Documentation — IP Sysctl](https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html)
-- [출처: TLDP — TCP Keepalive HOWTO](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/usingkeepalive.html)
+- [Reference: Linux Kernel Documentation — IP Sysctl](https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html)
+- [Reference: TLDP — TCP Keepalive HOWTO](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/usingkeepalive.html)

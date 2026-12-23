@@ -100,5 +100,5 @@ sum by (exported_service) (rate(nginx_ingress_controller_requests{status="502"}[
 
 ## References
 
-- [출처: Node.js Official Docs — server.keepAliveTimeout](https://nodejs.org/api/http.html#serverkeepalivetimeout)
-- [출처: AWS Documentation — Application Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html)
+- [Reference: Node.js Official Docs — server.keepAliveTimeout](https://nodejs.org/api/http.html#serverkeepalivetimeout)
+- [Reference: AWS Documentation — Application Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html)

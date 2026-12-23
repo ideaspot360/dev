@@ -13,7 +13,7 @@ verification_date: "2026-12-14"
 
 An AWS Lambda-backed REST API normally responds in 45 milliseconds—until the first request after a quiet period or a sudden traffic burst hits `Init Duration: 4820.14 ms` in CloudWatch Logs, pushing client p99 latency past 5 seconds and triggering API Gateway `504` timeouts.
 
-> 출처: AWS Lambda 공식 문서 `Provisioned Concurrency` 및 `Lambda SnapStart` (https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html)
+> Reference: AWS Lambda Official Docs `Provisioned Concurrency` and `Lambda SnapStart` (https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html)
 
 ```text
 REPORT RequestId: 91c4a2e1-...  Duration: 48.32 ms  Billed Duration: 4869 ms  Memory Size: 1024 MB  Max Memory Used: 312 MB  Init Duration: 4820.14 ms
