@@ -119,3 +119,12 @@ Configure Prometheus alerts on `etcd_mvcc_db_total_size_in_bytes` and `etcd_serv
 ```
 
 Enforcing periodic `--auto-compaction-retention` and following the strict `compact -> defrag -> alarm disarm` sequence keeps Kubernetes control-plane writes resilient against MVCC revision churn.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving Kubernetes CFS CPU Throttling and p99 Latency Spikes](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/21/kubernetes-cfs-cpu-throttling-p99-latency.html)
+- [Fixing Kubernetes Pod Eviction from Ephemeral Storage Exhaustion](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/kubernetes-pod-eviction-ephemeral-storage.html)
+- [Resolving Linux Too Many Open Files (EMFILE & ENFILE) with systemd LimitNOFILE](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/15/linux-fd-exhaustion-emfile-systemd-limitnofile.html)
+- [Resolving Docker Exit Code 137 (OOMKilled) in Production](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/resolving-docker-exit-code-137-oomkilled.html)

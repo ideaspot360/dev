@@ -144,3 +144,12 @@ curl -sI -w "time_connect=%{time_connect} time_starttransfer=%{time_starttransfe
 ## 6. Summary
 
 Random `EOF` errors on Go HTTP calls are rarely mysterious network flakiness—they are almost always deterministic Keep-Alive timer races combined with a 2-connection-per-host default pool limit. By aligning `IdleConnTimeout` strictly below your load balancer's idle timeout and sizing `MaxIdleConnsPerHost` for your concurrency profile, you eliminate both stale-socket races and unnecessary TCP/TLS churn.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Preventing Go OOMKilled (137) with GOMEMLIMIT and cgroup v2](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/23/go-gomemlimit-cgroup-v2-oomkilled.html)
+- [Fixing Go Goroutine Leaks and Unbuffered Channel Deadlocks](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/19/go-goroutine-leak-unbuffered-channel-deadlock.html)
+- [Resolving Linux TCP TIME_WAIT Port Exhaustion (EADDRNOTAVAIL)](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/06/linux-tcp-timewait-port-exhaustion-eaddrnotavail.html)
+- [Resolving Linux Too Many Open Files (EMFILE & ENFILE) with systemd LimitNOFILE](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/15/linux-fd-exhaustion-emfile-systemd-limitnofile.html)

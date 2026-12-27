@@ -110,3 +110,12 @@ kubectl top pod -l app=api-server
 1. Go's `GOGC=100` scales relative to live heap, not container limits.
 2. Always pair `GOGC=100` with `GOMEMLIMIT` set to roughly `80%` of Kubernetes `resources.limits.memory` (`420MiB` for `512Mi`).
 3. Leave `15-20%` headroom for binary mappings, Cgo, and kernel overhead so the Go GC steps in before the Linux OOM killer sends `SIGKILL`.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving Docker Exit Code 137 (OOMKilled) in Production](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/resolving-docker-exit-code-137-oomkilled.html)
+- [Resolving Kubernetes CFS CPU Throttling and p99 Latency Spikes](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/21/kubernetes-cfs-cpu-throttling-p99-latency.html)
+- [Resolving Go net/http EOF and Connection Reset Errors Under Keep-Alive](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/22/go-net-http-keepalive-eof-race-condition.html)
+- [Fixing Go Goroutine Leaks and Unbuffered Channel Deadlocks](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/19/go-goroutine-leak-unbuffered-channel-deadlock.html)
