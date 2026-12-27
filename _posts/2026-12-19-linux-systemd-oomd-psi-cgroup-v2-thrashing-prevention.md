@@ -118,3 +118,11 @@ sum by (instance) (rate(node_pressure_memory_stalled_seconds_total[5m])) > 0.20
 ```
 
 Combining cgroup v2 `ManagedOOMMemoryPressure=kill` with a modest swap buffer turns multi-minute thrashing freezes into clean, sub-minute cgroup isolation.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)
+- [Fixing Redis OOM: 'command not allowed when used memory > maxmemory' - Eviction Policies and jemalloc Fragmentation](https://dev.ideaspot360.com/database%20&%20storage/2026/11/04/redis-oom-command-not-allowed-maxmemory.html)
+- [JVM Metaspace OutOfMemoryError & ClassLoader Leaks: Why Jacking Up MaxMetaspaceSize Fails and How Native Memory Tracking Fixes It](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/08/jvm-metaspace-oom-classloader-leaks.html)

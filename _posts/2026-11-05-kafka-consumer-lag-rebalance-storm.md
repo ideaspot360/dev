@@ -453,3 +453,11 @@ Before deploying Kafka consumer updates to production, audit your configuration 
 3. **Heartbeat & Session Alignment:** Is `heartbeat.interval.ms` maintained strictly at one-third or less of `session.timeout.ms` (e.g., 15s / 60s), with `session.timeout.ms` dimensioned to exceed Kubernetes `terminationGracePeriodSeconds` plus pod startup latency?
 4. **Static Identity:** Are consumer pods configured with `group.instance.id` derived from stable Kubernetes StatefulSet pod names?
 5. **Acknowledgment Semantics:** Is `enable-auto-commit: false` active with manual acknowledgment executed only after batch processing completes?
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Kafka Producer BufferExhaustedException & Record Expiring Batch Timeouts Under Heavy Ingestion](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/02/kafka-producer-bufferexhausted-batch-expiry-timeout.html)
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)
+- [PostgreSQL Connection Exhaustion & 53300 'sorry, too many clients already': Why Increasing max_connections Fails and How PgBouncer Fixes It](https://dev.ideaspot360.com/database%20&%20storage/2026/11/06/postgres-connection-pool-exhaustion-pgbouncer.html)

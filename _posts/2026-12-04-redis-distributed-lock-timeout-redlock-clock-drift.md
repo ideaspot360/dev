@@ -386,3 +386,11 @@ To maintain continuous data integrity across distributed state boundaries, enfor
      annotations:
        summary: "PostgreSQL rejected stale fencing token write - split brain prevented"
    ```
+
+---
+
+## Related Troubleshooting Guides
+
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [Fixing Kafka Producer BufferExhaustedException & Record Expiring Batch Timeouts Under Heavy Ingestion](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/02/kafka-producer-bufferexhausted-batch-expiry-timeout.html)
+- [Fixing Nginx 502 Bad Gateway: upstream prematurely closed connection & keepalive_timeout](https://dev.ideaspot360.com/devops/nginx/systems%20&%20networking/2026/11/15/nginx-502-bad-gateway-upstream-prematurely-closed.html)

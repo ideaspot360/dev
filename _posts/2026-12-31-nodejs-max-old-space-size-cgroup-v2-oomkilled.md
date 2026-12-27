@@ -99,3 +99,11 @@ kubectl exec -it deploy/web-api -- node -e "console.log(require('v8').getHeapSta
 1. Node.js `rss` includes `Buffer` allocations and C++ overhead outside V8's `--max-old-space-size`.
 2. Budget `--max-old-space-size` at **70% to 75%** of your cgroup v2 `memory.max` (e.g., `716 MiB` for `1024 MiB`, `1536 MiB` for `2048 MiB`).
 3. Compute the flag dynamically in `entrypoint.sh` from `/sys/fs/cgroup/memory.max` (or export it via `NODE_OPTIONS`) so Kubernetes resource changes take effect automatically without rebuilding your container image.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)
+- [Preventing Go OOMKilled (137) with GOMEMLIMIT and cgroup v2](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/23/go-gomemlimit-cgroup-v2-oomkilled.html)
+- [Preventing Linux Memory Thrashing Lockups with systemd-oomd and cgroup v2 PSI: Why Swapless Hosts Freeze Before Kernel OOM Fires](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/19/linux-systemd-oomd-psi-cgroup-v2-thrashing-prevention.html)

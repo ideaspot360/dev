@@ -384,3 +384,11 @@ For workloads running on OpenJDK 21 with Generational ZGC (`-XX:+UseZGC -XX:+ZGe
 * [Source: OpenJDK HotSpot Native Memory Tracking Reference](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html)
 * [Source: Linux Kernel Documentation — Control Group v2 Memory Interface](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 * [Source: CGLIB Architecture & Dynamic Proxy Generation](https://github.com/cglib/cglib/wiki)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)
+- [Fixing Redis OOM: 'command not allowed when used memory > maxmemory' - Eviction Policies and jemalloc Fragmentation](https://dev.ideaspot360.com/database%20&%20storage/2026/11/04/redis-oom-command-not-allowed-maxmemory.html)
+- [PostgreSQL Connection Exhaustion & 53300 'sorry, too many clients already': Why Increasing max_connections Fails and How PgBouncer Fixes It](https://dev.ideaspot360.com/database%20&%20storage/2026/11/06/postgres-connection-pool-exhaustion-pgbouncer.html)

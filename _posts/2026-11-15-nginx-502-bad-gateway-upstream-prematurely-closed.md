@@ -447,3 +447,11 @@ Following the deployment of aligned keepalive timeouts ($T_{\text{backend}} = 65
 | **Transparent Retry Invocations** | 0 (direct client 502) | 2 transient resets safely failed over | Seamless User Experience |
 
 By respecting transport layer connection state machines and enforcing the rule that the upstream backend must always hold idle sockets longer than the reverse proxy, organizations eliminate mysterious 502 Bad Gateway errors while slashing network latency and socket churn.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving Go net/http EOF and Connection Reset Errors Under Keep-Alive Idle Timeout Races](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/22/go-net-http-keepalive-eof-race-condition.html)
+- [Resolving Spring Boot HikariCP Connection Timeout: Pool Leak & LeakDetectionThreshold](https://dev.ideaspot360.com/database%20&%20storage/2026/11/10/spring-boot-hikaricp-connection-timeout-pool-leak.html)
+- [Fixing Kafka Producer BufferExhaustedException & Record Expiring Batch Timeouts Under Heavy Ingestion](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/02/kafka-producer-bufferexhausted-batch-expiry-timeout.html)

@@ -342,3 +342,11 @@ To identify memory leaks before kernel OOM events trigger, configure Prometheus 
    ```
 3. **Off-Heap Headroom Validation:** Ensure the delta between `container_memory_working_set_bytes` and JVM Heap committed memory does not exceed the provisioned 30% buffer ($615\text{ MiB}$).
 4. **Volume Mount for Heap Dumps:** Always back `/dumps` with an `emptyDir` or persistent volume to prevent heap dumps from consuming the container's root overlayfs filesystem.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)
+- [JVM Metaspace OutOfMemoryError & ClassLoader Leaks: Why Jacking Up MaxMetaspaceSize Fails and How Native Memory Tracking Fixes It](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/08/jvm-metaspace-oom-classloader-leaks.html)

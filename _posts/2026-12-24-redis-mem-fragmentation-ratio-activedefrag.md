@@ -110,3 +110,11 @@ ps -o pid,rss,vsz,comm -p $(pgrep redis-server)
 1. `mem_fragmentation_ratio > 1.5` means `jemalloc` is holding physical pages (`used_memory_rss`) that Redis no longer logically uses (`used_memory`).
 2. `mem_fragmentation_ratio < 1.0` indicates dangerous OS disk swapping rather than fragmentation.
 3. Use `MEMORY PURGE` for immediate post-deletion cleanup and enable `activedefrag yes` in `redis.conf` for workloads with heavy key churn—avoiding unnecessary Redis restarts.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Redis OOM: 'command not allowed when used memory > maxmemory' - Eviction Policies and jemalloc Fragmentation](https://dev.ideaspot360.com/database%20&%20storage/2026/11/04/redis-oom-command-not-allowed-maxmemory.html)
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)
+- [Fixing Redis OOM: maxmemory-policy & Volatile-TTL Eviction Under High Write Loads](https://dev.ideaspot360.com/database%20&%20storage/2026/11/16/redis-ooms-maxmemory-eviction-policy.html)

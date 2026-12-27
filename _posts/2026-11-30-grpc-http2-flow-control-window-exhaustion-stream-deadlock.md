@@ -327,3 +327,11 @@ Following the rollout of the 4 MB stream and 16 MB connection flow control windo
 * [gRPC Java Javadoc: ClientResponseObserver Lifecycle & Flow Control](https://grpc.github.io/grpc-java/javadoc/io/grpc/stub/ClientResponseObserver.html)
 * [gRPC Java Javadoc: NettyChannelBuilder HTTP/2 Flow Control](https://grpc.github.io/grpc-java/javadoc/io/grpc/netty/NettyChannelBuilder.html)
 * [Envoy Gateway & Proxy: HTTP/2 Protocol Options Specification](https://www.envoyproxy.io/docs/envoy/v1.29.1/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [Fixing MySQL Deadlock in High-Concurrency Transactions: Gap Locks vs Next-Key Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/09/mysql-deadlock-gap-locks-next-key-locks.html)
+- [Production Post-Mortem: Silent Goroutine Leak via Unbuffered Channel Deadlocks and Context Timeouts](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/19/go-goroutine-leak-unbuffered-channel-deadlock.html)

@@ -101,3 +101,11 @@ gh cache list --limit 10
 1. Multi-stage `Dockerfile` builds lose their `builder` stage cache unless `cache-to: type=gha,mode=max` is explicitly set.
 2. Pair `mode=max` with `scope=` per image and `RUN --mount=type=cache` (with `# syntax=docker/dockerfile:1`) so dependency updates reuse cached package archives instead of re-downloading everything.
 3. Never archive `/var/lib/docker` manually via `actions/cache`; rely on BuildKit's native `type=gha` backend.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Docker /dev/shm Exhaustion: Python PyTorch DataLoader Bus Error (SIGBUS)](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/11/docker-dev-shm-exhaustion-pytorch-dataloader-sigbus.html)
+- [Fixing Elasticsearch CircuitBreakingException: Data Too Large & Fielddata Cache OOM](https://dev.ideaspot360.com/database%20&%20storage/2026/11/13/elasticsearch-circuitbreakingexception-fielddata-cache-oom.html)
+- [Resolving Docker & Kubernetes Exit Code 137 (OOMKilled): Root Cause & JVM Memory Tuning](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/resolving-docker-exit-code-137-oomkilled.html)

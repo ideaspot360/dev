@@ -119,3 +119,11 @@ kubectl get secret ecr-secret -n prod -o jsonpath='{.metadata.managedFields[0].t
 1. AWS ECR tokens from `get-login-password` expire strictly after **12 hours**, making static `imagePullSecrets` a ticking time bomb on dynamic worker nodes.
 2. On EKS or AWS-hosted clusters, remove `imagePullSecrets` and rely on the **Kubelet Credential Provider** backed by the worker node's IAM Instance Profile with `AmazonEC2ContainerRegistryPullOnly` (note that container image pulls happen at the node `kubelet` layer, not via Pod IRSA).
 3. For cross-account `imagePullSecrets`, rotate the secret automatically via a `CronJob` every **10 hours** using `--dry-run=client -o yaml | kubectl apply -f -`.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Kafka Producer BufferExhaustedException & Record Expiring Batch Timeouts Under Heavy Ingestion](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/02/kafka-producer-bufferexhausted-batch-expiry-timeout.html)
+- [Fixing Kubernetes Pod Evictions and CrashLoopBackOff: Ephemeral Storage Limits & EmptyDir Sizing](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/kubernetes-pod-eviction-ephemeral-storage.html)
+- [Kubernetes Node NotReady & PLEG (Pod Lifecycle Event Generator) Is Not Healthy](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/06/kubernetes-node-notready-pleg-unhealthy-containerd.html)

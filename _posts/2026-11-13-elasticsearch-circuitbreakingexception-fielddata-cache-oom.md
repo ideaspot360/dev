@@ -287,3 +287,11 @@ To prevent recurrent circuit breaker incidents across multi-tenant clusters, enf
 * Elastic Reference: [Field data cache settings](https://www.elastic.co/guide/en/elasticsearch/reference/current/field-data-cache-settings.html)
 * Elastic Reference: [Clear cache API](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-clearcache.html)
 * GitHub Repository: [Elasticsearch HierarchyCircuitBreakerService Source Code](https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/indices/breaker/HierarchyCircuitBreakerService.java)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving MySQL InnoDB Error 1118: Row Size Too Large (> 8126) and Off-Page Storage Contention](https://dev.ideaspot360.com/database%20&%20storage/2026/12/10/mysql-innodb-row-size-too-large-off-page-lob.html)
+- [Troubleshooting vLLM PagedAttention KV Cache Exhaustion & GPU OOM Under High Concurrency](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/24/vllm-pagedattention-kv-cache-exhaustion.html)
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)

@@ -345,3 +345,11 @@ Preventing page cache writeback bottlenecks requires architectural coordination 
 * [Linux Manual Pages: vmstat(8) - Report Virtual Memory Statistics](https://man7.org/linux/man-pages/man8/vmstat.8.html)
 * [Linux Manual Pages: iostat(1) - Report CPU and I/O Statistics](https://man7.org/linux/man-pages/man1/iostat.1.html)
 * [Linux Manual Pages: fio(1) - Flexible I/O Tester](https://man7.org/linux/man-pages/man1/fio.1.html)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving Linux NIC RX Ring Buffer Drops & SoftIRQ Saturation: High PPS Packet Loss, ksoftirqd 100% CPU, and RPS/RFS Multi-Queue Sizing](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/14/linux-nic-rx-ring-buffer-softirq-packet-drops.html)
+- [Linux TCP TIME_WAIT Saturation & EADDRNOTAVAIL: Why tcp_tw_recycle Fails and How tcp_tw_reuse Solves Port Exhaustion](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/06/linux-tcp-timewait-port-exhaustion-eaddrnotavail.html)
+- [Preventing Linux Memory Thrashing Lockups with systemd-oomd and cgroup v2 PSI: Why Swapless Hosts Freeze Before Kernel OOM Fires](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/19/linux-systemd-oomd-psi-cgroup-v2-thrashing-prevention.html)

@@ -103,3 +103,11 @@ kubectl logs deploy/orders-grpc --tail=50 | grep -i "ResourceExhausted"
 1. gRPC-Go enforces a **4 MiB (`4,194,304` bytes)** default `MaxRecvMsgSize` on servers and `MaxCallRecvMsgSize` on clients.
 2. Always configure matching, bounded limits (such as `16 MiB` or `32 MiB`) on **both** sender and receiver—and check any Envoy/Ingress body limits in between.
 3. For unbounded bulk transfers, prefer **gRPC streaming** over raising unary message limits to hundreds of megabytes.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving gRPC HTTP/2 Flow Control Window Exhaustion and Stream Deadlocks Under High-Throughput Streaming](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/30/grpc-http2-flow-control-window-exhaustion-stream-deadlock.html)
+- [About](https://dev.ideaspot360.com/about.html)
+- [Contact](https://dev.ideaspot360.com/contact.html)

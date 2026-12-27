@@ -292,3 +292,11 @@ sum(increase(jvm_gc_pause_seconds_count{action="end of major GC"}[1h]))
 2. **Beware of Old Generation Bypassing**: Humongous objects skip Eden and Survivor entirely and are allocated directly into Old Gen contiguous blocks. Frequent short-lived humongous allocations will exhaust contiguous space, defeat generational hypothesis benefits, and trigger relentless Concurrent Marking.
 3. **Always Configure `G1ReservePercent` for Bursty Traffic**: Increasing `-XX:G1ReservePercent=15` provides a dedicated emergency buffer of regions that G1 preserves strictly for young evacuation to-space during sudden ingestion spikes, preventing catastrophic `to-space exhausted` aborts.
 4. **Prefer Off-Heap and Streaming Parsers over Monolithic Byte Arrays**: In high-throughput Kafka or network applications, avoid intermediate `byte[]` cloning. Use direct `ByteBuffer` slices or streaming input streams (`CodedInputStream`) to deserialize records directly without allocating massive contiguous arrays on the JVM heap.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Production Post-Mortem: Multi-Second Safepoint Latency in Java: Migrating G1GC to Generational ZGC](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/20/jvm-gc-pause-zgc-vs-g1gc-safepoint-tuning.html)
+- [Production Post-Mortem: Kubernetes 5-Second DNS Latency Spikes and ndots:5 CoreDNS Saturation](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/21/dns-nxdomain-rate-limit-k8s-coredns-ndots.html)
+- [Resolving Kubernetes CFS CPU Throttling and p99 Latency Spikes: Why Low CPU Limits Freeze Multi-Threaded Pods](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/21/kubernetes-cfs-cpu-throttling-p99-latency.html)

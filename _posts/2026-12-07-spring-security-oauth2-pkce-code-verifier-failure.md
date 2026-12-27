@@ -286,3 +286,11 @@ To prevent recurring OAuth 2.0 PKCE failures across multi-instance cloud environ
 * [Spring Security 6 OAuth 2.0 Client Authorization Grants](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/authorization-grants.html)
 * [Spring Session Data Redis Guide](https://docs.spring.io/spring-session/reference/guides/boot-redis.html)
 * [Keycloak Securing Applications & Services Guide](https://www.keycloak.org/docs/latest/securing_apps/)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing ONNX Runtime TensorRT Dynamic Shape Engine Serialization Failures in Production Serving](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/27/onnx-runtime-tensorrt-dynamic-shape-serialization-failure.html)
+- [PostgreSQL Transaction ID Wraparound & Autovacuum Freezing Failure](https://dev.ideaspot360.com/database%20&%20storage/2026/12/05/postgresql-transaction-id-wraparound-autovacuum-freezing.html)
+- [Resolving Docker & Kubernetes Exit Code 137 (OOMKilled): Root Cause & JVM Memory Tuning](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/resolving-docker-exit-code-137-oomkilled.html)

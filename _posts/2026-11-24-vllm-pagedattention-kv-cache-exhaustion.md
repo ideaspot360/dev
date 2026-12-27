@@ -196,3 +196,11 @@ Following the deployment of balanced memory allocation (`--gpu-memory-utilizatio
 * [Source: vLLM Production Metrics & Observability](https://docs.vllm.ai/en/latest/serving/metrics.html)
 * [Source: Efficient Memory Management for Large Language Model Serving with PagedAttention (SOSP '23)](https://arxiv.org/abs/2309.06180)
 * [Source: vLLM Hardware & Feature Compatibility Matrix](https://docs.vllm.ai/en/latest/features/compatibility_matrix.html)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Troubleshooting MongoDB WiredTiger Cache Eviction Starvation & Read/Write Ticket Depletion](https://dev.ideaspot360.com/database%20&%20storage/2026/12/01/mongodb-wiredtiger-cache-eviction-ticket-exhaustion.html)
+- [Fixing Elasticsearch CircuitBreakingException: Data Too Large & Fielddata Cache OOM](https://dev.ideaspot360.com/database%20&%20storage/2026/11/13/elasticsearch-circuitbreakingexception-fielddata-cache-oom.html)
+- [Fixing MySQL Deadlock in High-Concurrency Transactions: Gap Locks vs Next-Key Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/09/mysql-deadlock-gap-locks-next-key-locks.html)

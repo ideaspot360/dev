@@ -97,3 +97,11 @@ sysctl net.ipv4.ip_local_port_range net.ipv4.tcp_tw_reuse net.ipv4.tcp_timestamp
 1. `EADDRNOTAVAIL` under high outbound QPS means `TIME_WAIT` sockets (`60s` Linux hold) exhausted `net.ipv4.ip_local_port_range`.
 2. Never attempt `tcp_tw_recycle` (removed since Linux 4.12); enable HTTP Keep-Alive connection pooling first.
 3. Widen `net.ipv4.ip_local_port_range = 1024 65535` and enable `net.ipv4.tcp_tw_reuse = 1` alongside `tcp_timestamps = 1` for outbound resilience. If a single proxy still exceeds around 1,000 non-Keep-Alive connections/sec to one backend IP:port, scale out across multiple source IPs (SNAT) or multiple backend listeners so the 4-tuple space `(src_ip, src_port, dst_ip, dst_port)` multiplies proportionally.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Linux TCP TIME_WAIT Saturation & EADDRNOTAVAIL: Why tcp_tw_recycle Fails and How tcp_tw_reuse Solves Port Exhaustion](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/06/linux-tcp-timewait-port-exhaustion-eaddrnotavail.html)
+- [Production Post-Mortem: Linux TCP TIME_WAIT Socket Exhaustion, 2MSL Mechanics, and tcp_tw_reuse Pitfalls](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/18/linux-tcp-tw-reuse-timewait-socket-exhaustion.html)
+- [Resolving Linux Page Cache Dirty Memory Writeback Throttling: High I/O Wait, D-State Thread Freezes, and vm.dirty_ratio Sizing](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/13/linux-page-cache-dirty-writeback-throttling.html)

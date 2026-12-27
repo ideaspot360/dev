@@ -531,3 +531,11 @@ When designing and tuning distributed microservices publishing high volumes of s
 * [Apache Kafka Git Repository: Sender.java Implementation](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/clients/producer/internals/Sender.java)
 * [AWS Managed Streaming for Apache Kafka (Amazon MSK): Best Practices for Developers](https://docs.aws.amazon.com/msk/latest/developerguide/bestpractices.html)
 * [Linux Kernel Documentation: IP Sysctl and TCP Buffer Tuning Parameters](https://docs.kernel.org/admin-guide/sysctl/net.html)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Kafka Consumer Lag & Rebalance Storms: CommitFailedException, max.poll.interval.ms, and Cooperative Sticky Assignor](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/05/kafka-consumer-lag-rebalance-storm.html)
+- [Fixing Kubernetes ImagePullBackOff from ECR Token Expiry](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/27/kubernetes-imagepullbackoff-aws-ecr-token-expiry.html)
+- [Fixing Nginx 502 Bad Gateway: upstream prematurely closed connection & keepalive_timeout](https://dev.ideaspot360.com/devops/nginx/systems%20&%20networking/2026/11/15/nginx-502-bad-gateway-upstream-prematurely-closed.html)

@@ -108,3 +108,11 @@ PYTHONASYNCIODEBUG=1 pytest tests/test_event_loop_responsiveness.py -v
 1. An `async def` function calling synchronous I/O (`requests`, `time.sleep`, `boto3`) freezes the entire `asyncio` event loop thread.
 2. Enable `PYTHONASYNCIODEBUG=1` (default `slow_callback_duration = 0.1` seconds) to pinpoint exact blocking coroutines in staging.
 3. Offload unavoidable blocking I/O via `await asyncio.to_thread(...)` (Python 3.9+) or migrate to native async clients (`httpx.AsyncClient`), and route CPU-heavy tasks to `ProcessPoolExecutor`.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Docker /dev/shm Exhaustion: Python PyTorch DataLoader Bus Error (SIGBUS)](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/11/docker-dev-shm-exhaustion-pytorch-dataloader-sigbus.html)
+- [Kubernetes Node NotReady & PLEG (Pod Lifecycle Event Generator) Is Not Healthy](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/06/kubernetes-node-notready-pleg-unhealthy-containerd.html)
+- [Preventing Infinite Tool-Calling Loops & Runaway Cost Spikes in LLM Autonomous Agents](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/26/langchain-llamaindex-infinite-tool-calling-loop.html)

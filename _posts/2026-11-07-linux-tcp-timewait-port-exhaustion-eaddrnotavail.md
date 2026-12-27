@@ -494,3 +494,11 @@ Notice the key counter: `TcpExtTWRecycled` incremented dynamically. When an outb
 * [Source: Linux Kernel Commit 8a5bd45f6616 — tcp: randomize tcp timestamp offsets for each connection](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=8a5bd45f6616)
 * [Source: Linux Kernel Documentation — IP Sysctl net.ipv4 Parameters](https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt)
 * [Source: Linux Programmer's Manual — tcp(7) Ephemeral Ports and TIME_WAIT](https://man7.org/linux/man-pages/man7/tcp.7.html)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Production Post-Mortem: Linux TCP TIME_WAIT Socket Exhaustion, 2MSL Mechanics, and tcp_tw_reuse Pitfalls](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/18/linux-tcp-tw-reuse-timewait-socket-exhaustion.html)
+- [Resolving Linux TCP Listen Backlog Drops: net.core.somaxconn & tcp_max_syn_backlog Saturation Under High Connection Bursts](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/11/linux-tcp-listen-queue-overflow-somaxconn.html)
+- [PostgreSQL Connection Exhaustion & 53300 'sorry, too many clients already': Why Increasing max_connections Fails and How PgBouncer Fixes It](https://dev.ideaspot360.com/database%20&%20storage/2026/11/06/postgres-connection-pool-exhaustion-pgbouncer.html)

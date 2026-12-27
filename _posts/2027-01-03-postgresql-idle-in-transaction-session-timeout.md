@@ -96,3 +96,11 @@ Notice that even with PgBouncer `pool_mode = transaction`, an `idle in transacti
 1. `statement_timeout` does **not** protect against `idle in transaction` sessions; `idle_in_transaction_session_timeout` defaults to `0` (disabled).
 2. Unclosed transactions both block DDL (`ACCESS EXCLUSIVE` lock queues) and freeze autovacuum's `xmin` horizon, causing severe table bloat.
 3. Apply `idle_in_transaction_session_timeout = '5min'` on application roles (`ALTER ROLE ... SET`) and monitor `pg_stat_activity` for `SQLSTATE 25P03` terminations to catch ORM transaction leaks in code.
+
+---
+
+## Related Troubleshooting Guides
+
+- [PostgreSQL Production Emergency: Transaction ID Wraparound and Autovacuum Freeze Starvation](https://dev.ideaspot360.com/database%20&%20storage/2026/11/17/postgresql-vacuum-txid-wraparound-bloat.html)
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [PostgreSQL Transaction ID Wraparound & Autovacuum Freezing Failure](https://dev.ideaspot360.com/database%20&%20storage/2026/12/05/postgresql-transaction-id-wraparound-autovacuum-freezing.html)

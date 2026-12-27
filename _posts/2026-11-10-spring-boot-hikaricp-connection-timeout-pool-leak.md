@@ -382,3 +382,11 @@ By isolating third-party network I/O outside database transactions, disabling re
 * [Spring Boot Reference Documentation — Open Session in View](https://docs.spring.io/spring-boot/docs/current/reference/html/data.html#data.sql.jpa-and-spring-data.open-in-view)
 * [PostgreSQL 16 Official Documentation — The Statistics Collector: pg_stat_activity](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW)
 * [PostgreSQL 16 Official Documentation — Client Connection Defaults: idle_in_transaction_session_timeout](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Nginx 502 Bad Gateway: upstream prematurely closed connection & keepalive_timeout](https://dev.ideaspot360.com/devops/nginx/systems%20&%20networking/2026/11/15/nginx-502-bad-gateway-upstream-prematurely-closed.html)
+- [PostgreSQL Connection Exhaustion & 53300 'sorry, too many clients already': Why Increasing max_connections Fails and How PgBouncer Fixes It](https://dev.ideaspot360.com/database%20&%20storage/2026/11/06/postgres-connection-pool-exhaustion-pgbouncer.html)
+- [Resolving Go net/http EOF and Connection Reset Errors Under Keep-Alive Idle Timeout Races](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/22/go-net-http-keepalive-eof-race-condition.html)

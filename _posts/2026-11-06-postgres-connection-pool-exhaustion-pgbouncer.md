@@ -289,3 +289,11 @@ pgbench -h pgbouncer.internal -p 6432 -U app_user -c 500 -j 8 -T 60 app_db
 | **PostgreSQL Host Memory** | 18.2 GB (High OOM risk) | 2.4 GB (Stable) | **-86.8% Memory Footprint** |
 
 Decoupling client connections from PostgreSQL processes via lightweight transaction pooling guarantees resilient database performance, mitigates `ProcArrayLock` thrashing, and eliminates `53300` connection starvation even during massive traffic spikes.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving Linux Too Many Open Files (EMFILE & ENFILE): Tuning fs.nr_open, fs.file-max, and systemd LimitNOFILE in Production](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/15/linux-fd-exhaustion-emfile-systemd-limitnofile.html)
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [JVM Metaspace OutOfMemoryError & ClassLoader Leaks: Why Jacking Up MaxMetaspaceSize Fails and How Native Memory Tracking Fixes It](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/08/jvm-metaspace-oom-classloader-leaks.html)

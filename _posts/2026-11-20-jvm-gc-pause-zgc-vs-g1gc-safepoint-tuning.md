@@ -493,3 +493,11 @@ When designing or tuning high-throughput JVM services with sub-5ms SLA requireme
 * [OpenJDK HotSpot Source: safepoint.cpp](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/runtime/safepoint.cpp)
 * [OpenJDK HotSpot Source: safepointMechanism.cpp](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/runtime/safepointMechanism.cpp)
 * [OpenJDK HotSpot Source: zBarrier.inline.hpp](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/gc/z/zBarrier.inline.hpp)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Production Post-Mortem: Kubernetes 5-Second DNS Latency Spikes and ndots:5 CoreDNS Saturation](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/21/dns-nxdomain-rate-limit-k8s-coredns-ndots.html)
+- [Troubleshooting JVM G1GC Humongous Allocation Spikes & To-space Exhaustion Latency Pauses](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/08/g1gc-humongous-allocation-to-space-exhaustion.html)
+- [Production Post-Mortem: Linux TCP TIME_WAIT Socket Exhaustion, 2MSL Mechanics, and tcp_tw_reuse Pitfalls](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/18/linux-tcp-tw-reuse-timewait-socket-exhaustion.html)

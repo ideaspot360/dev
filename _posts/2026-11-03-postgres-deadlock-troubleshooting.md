@@ -320,3 +320,11 @@ WHERE cardinality(pg_blocking_pids(pid)) > 0;"
 * [Source: PostgreSQL Official Documentation - The Statistics Collector](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-DATABASE-VIEW)
 * [Source: PostgreSQL Official Documentation - PostgreSQL Error Codes](https://www.postgresql.org/docs/current/errcodes-appendix.html)
 * [Source: PostgreSQL Official Documentation - pgrowlocks](https://www.postgresql.org/docs/current/pgrowlocks.html)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing MySQL Deadlock in High-Concurrency Transactions: Gap Locks vs Next-Key Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/09/mysql-deadlock-gap-locks-next-key-locks.html)
+- [PostgreSQL Connection Exhaustion & 53300 'sorry, too many clients already': Why Increasing max_connections Fails and How PgBouncer Fixes It](https://dev.ideaspot360.com/database%20&%20storage/2026/11/06/postgres-connection-pool-exhaustion-pgbouncer.html)
+- [Production Post-Mortem: Silent Goroutine Leak via Unbuffered Channel Deadlocks and Context Timeouts](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/19/go-goroutine-leak-unbuffered-channel-deadlock.html)

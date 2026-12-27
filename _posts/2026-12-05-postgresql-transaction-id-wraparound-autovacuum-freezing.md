@@ -270,3 +270,11 @@ To ensure transaction ID wraparound never threatens cluster availability under s
 2. **Replication Slot Hygiene Daemon**: Implement a scheduled job that monitors `pg_replication_slots` and automatically notifies engineers or invalidates slots whose `age(catalog_xmin)` exceeds 50,000,000 transactions.
 3. **Session and Prepared Transaction Guards**: Enforce `idle_in_transaction_session_timeout = '10min'` in parameter groups and audit `pg_prepared_xacts` continuously to prevent uncommitted two-phase transactions from surviving beyond application restarts.
 4. **Time-Based Table Partitioning**: Partition high-churn financial tables by month (`PARTITION BY RANGE (created_at)`). Once a month partition becomes read-only, execute a final `VACUUM (FREEZE)` on that partition; PostgreSQL will freeze it permanently, eliminating repeated freeze scans on cold historical partitions.
+
+---
+
+## Related Troubleshooting Guides
+
+- [PostgreSQL Production Emergency: Transaction ID Wraparound and Autovacuum Freeze Starvation](https://dev.ideaspot360.com/database%20&%20storage/2026/11/17/postgresql-vacuum-txid-wraparound-bloat.html)
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [Fixing ONNX Runtime TensorRT Dynamic Shape Engine Serialization Failures in Production Serving](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/27/onnx-runtime-tensorrt-dynamic-shape-serialization-failure.html)

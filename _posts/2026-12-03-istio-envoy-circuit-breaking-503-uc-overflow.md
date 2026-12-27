@@ -383,3 +383,11 @@ spec:
 * [Istio GitHub Repository: Pilot DestinationRule Cluster Generator](https://github.com/istio/istio/blob/master/pilot/pkg/networking/core/cluster.go)
 * [Envoy Proxy GitHub Repository: Upstream Implementation and Circuit Breakers](https://github.com/envoyproxy/envoy/blob/main/source/common/upstream/upstream_impl.cc)
 * [Amazon Web Services: Amazon EKS User Guide](https://docs.aws.amazon.com/eks/latest/userguide/)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Production Post-Mortem: Mitigating AWS S3 503 SlowDown Throttling via High-Entropy Partition Prefixes](https://dev.ideaspot360.com/cloud/aws/architecture/cloud%20&%20devops/2026/11/22/aws-s3-503-slowdown-request-rate-partition-keys.html)
+- [Resolving Linux TCP Listen Backlog Drops: net.core.somaxconn & tcp_max_syn_backlog Saturation Under High Connection Bursts](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/11/linux-tcp-listen-queue-overflow-somaxconn.html)
+- [Fixing Nginx 502 Bad Gateway: upstream prematurely closed connection & keepalive_timeout](https://dev.ideaspot360.com/devops/nginx/systems%20&%20networking/2026/11/15/nginx-502-bad-gateway-upstream-prematurely-closed.html)

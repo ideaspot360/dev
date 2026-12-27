@@ -320,3 +320,11 @@ Before restarting any Kafka broker node for maintenance or OS patching:
 * [Apache Kafka Source Code - Errors.java Enumeration](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/common/protocol/Errors.java)
 * [Apache Kafka KIP-500: Replace ZooKeeper with a Self-Managed Metadata Quorum](https://cwiki.apache.org/confluence/display/KAFKA/KIP-500%3A+Replace+ZooKeeper+with+a+Self-Managed+Metadata+Quorum)
 * [Apache Kafka KIP-101: Alter Replication Protocol to use Leader Epoch rather than High Watermark for Truncation](https://cwiki.apache.org/confluence/display/KAFKA/KIP-101+-+Alter+Replication+Protocol+to+use+Leader+Epoch+rather+than+High+Watermark+for+Truncation)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Kafka Consumer Lag & Rebalance Storms: CommitFailedException, max.poll.interval.ms, and Cooperative Sticky Assignor](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/05/kafka-consumer-lag-rebalance-storm.html)
+- [Fixing Kafka Producer BufferExhaustedException & Record Expiring Batch Timeouts Under Heavy Ingestion](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/02/kafka-producer-bufferexhausted-batch-expiry-timeout.html)
+- [About](https://dev.ideaspot360.com/about.html)

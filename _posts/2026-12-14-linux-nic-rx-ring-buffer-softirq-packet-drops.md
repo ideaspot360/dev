@@ -486,3 +486,11 @@ groups:
 ```
 
 Through proper hardware descriptor ring sizing, multi-core SoftIRQ interrupt distribution, and real-time monitoring of softnet squeeze events, high-volume Linux nodes can effortlessly sustain millions of packets per second with deterministic sub-millisecond network performance [Source: Linux Kernel Documentation - Documentation/networking/scaling.rst](https://www.kernel.org/doc/Documentation/networking/scaling.rst).
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving Linux TCP Listen Backlog Drops: net.core.somaxconn & tcp_max_syn_backlog Saturation Under High Connection Bursts](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/11/linux-tcp-listen-queue-overflow-somaxconn.html)
+- [Resolving Linux & Kubernetes Conntrack Table Saturation: nf_conntrack: table full, dropping packet and Hash Bucket Sizing](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/12/linux-k8s-conntrack-table-full-dropping-packet.html)
+- [Resolving Linux Page Cache Dirty Memory Writeback Throttling: High I/O Wait, D-State Thread Freezes, and vm.dirty_ratio Sizing](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/13/linux-page-cache-dirty-writeback-throttling.html)

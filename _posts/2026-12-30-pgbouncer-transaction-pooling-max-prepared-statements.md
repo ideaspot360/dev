@@ -81,3 +81,11 @@ psql -h 127.0.0.1 -p 6432 -U pgbouncer -d pgbouncer -c "SHOW STATS;"
 1. `prepared statement already exists` behind PgBouncer happens because `pool_mode = transaction` multiplexes backend sessions while client drivers assume session-scoped statement caches.
 2. Upgrade to **PgBouncer 1.21.0+** and set `max_prepared_statements = 200` in `pgbouncer.ini` instead of downgrading to `session` pooling; PgBouncer will map client statement names and replay `PARSE` transparently across pooled backend servers.
 3. Keep schema migrations on a direct PostgreSQL connection and avoid raw SQL `PREPARE` commands inside pooled application transactions.
+
+---
+
+## Related Troubleshooting Guides
+
+- [PostgreSQL Connection Exhaustion & 53300 'sorry, too many clients already': Why Increasing max_connections Fails and How PgBouncer Fixes It](https://dev.ideaspot360.com/database%20&%20storage/2026/11/06/postgres-connection-pool-exhaustion-pgbouncer.html)
+- [Fixing Kafka Consumer Lag & Rebalance Storms: CommitFailedException, max.poll.interval.ms, and Cooperative Sticky Assignor](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/05/kafka-consumer-lag-rebalance-storm.html)
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)

@@ -134,3 +134,11 @@ Because official Prometheus `node_exporter` does not expose native `inotify` wat
 | `fs.inotify.max_user_watches` | `8192` / `65536` | `524288` | `ENOSPC` (errno 28) |
 | `fs.inotify.max_user_instances` | `128` | `8192` | `EMFILE` / instance limit reached |
 | `fs.inotify.max_queued_events` | `16384` | `32768` | `IN_Q_OVERFLOW` dropped events |
+
+---
+
+## Related Troubleshooting Guides
+
+- [Resolving Linux Too Many Open Files (EMFILE & ENFILE): Tuning fs.nr_open, fs.file-max, and systemd LimitNOFILE in Production](https://dev.ideaspot360.com/systems%20&%20networking/2026/12/15/linux-fd-exhaustion-emfile-systemd-limitnofile.html)
+- [Fixing Kubernetes Pod Evictions and CrashLoopBackOff: Ephemeral Storage Limits & EmptyDir Sizing](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/kubernetes-pod-eviction-ephemeral-storage.html)
+- [Fixing PyTorch CUDA OOM: Allocator Memory Fragmentation & max_split_size_mb Tuning](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/23/pytorch-cuda-oom-memory-fragmentation.html)

@@ -417,3 +417,11 @@ By understanding the exact compatibility semantics of InnoDB Gap Locks and Next-
 * [MySQL 8.0 Reference Manual — InnoDB Startup Options and System Variables (`innodb_print_all_deadlocks`)](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks)
 * [MySQL 8.0 Reference Manual — InnoDB Startup Options and System Variables (`innodb_deadlock_detect`)](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_deadlock_detect)
 * [MySQL 8.0 Reference Manual — InnoDB Startup Options and System Variables (`innodb_lock_wait_timeout`)](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout)
+
+---
+
+## Related Troubleshooting Guides
+
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [Resolving gRPC HTTP/2 Flow Control Window Exhaustion and Stream Deadlocks Under High-Throughput Streaming](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/30/grpc-http2-flow-control-window-exhaustion-stream-deadlock.html)
+- [Troubleshooting vLLM PagedAttention KV Cache Exhaustion & GPU OOM Under High Concurrency](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/24/vllm-pagedattention-kv-cache-exhaustion.html)

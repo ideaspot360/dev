@@ -488,3 +488,11 @@ groups:
 * [x] **Verify NGINX Keepalive**: Validate `keepalive` directive is declared in `upstream` block and `proxy_set_header Connection ""` is applied.
 * [x] **Verify Client Pooling**: Ensure Go client `MaxIdleConnsPerHost` is raised from default `2` to `256+`.
 * [x] **Verify Metrics**: Confirm `TcpExtTWRecycled` increases under load and `TcpExtTCPTimeWaitOverflow` remains 0.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Linux TCP TIME_WAIT Saturation & EADDRNOTAVAIL: Why tcp_tw_recycle Fails and How tcp_tw_reuse Solves Port Exhaustion](https://dev.ideaspot360.com/systems%20&%20networking/2026/11/06/linux-tcp-timewait-port-exhaustion-eaddrnotavail.html)
+- [Production Post-Mortem: Kubernetes 5-Second DNS Latency Spikes and ndots:5 CoreDNS Saturation](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/21/dns-nxdomain-rate-limit-k8s-coredns-ndots.html)
+- [Production Post-Mortem: Mitigating AWS S3 503 SlowDown Throttling via High-Entropy Partition Prefixes](https://dev.ideaspot360.com/cloud/aws/architecture/cloud%20&%20devops/2026/11/22/aws-s3-503-slowdown-request-rate-partition-keys.html)

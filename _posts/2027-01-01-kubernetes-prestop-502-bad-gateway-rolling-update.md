@@ -91,3 +91,11 @@ kubectl get endpointslices -l kubernetes.io/service-name=orders-api -n prod -w
 1. Rolling-update `502 Bad Gateway` errors happen because `kubelet` kills the Pod before `EndpointSlices`, `kube-proxy`, and Ingress finish removing its IP.
 2. Add a `preStop` `sleep 10` hook so the container keeps serving stale-routed requests until network propagation finishes, then drains gracefully on `SIGTERM`.
 3. Size `terminationGracePeriodSeconds` (`>= 60s`) to cover **both** the `preStop` sleep and your application's graceful shutdown timeout, then verify zero `502` responses under load during `kubectl rollout restart`.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Nginx 502 Bad Gateway: upstream prematurely closed connection & keepalive_timeout](https://dev.ideaspot360.com/devops/nginx/systems%20&%20networking/2026/11/15/nginx-502-bad-gateway-upstream-prematurely-closed.html)
+- [Fixing Kubernetes ImagePullBackOff from ECR Token Expiry](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/27/kubernetes-imagepullbackoff-aws-ecr-token-expiry.html)
+- [Fixing Kubernetes Pod Evictions and CrashLoopBackOff: Ephemeral Storage Limits & EmptyDir Sizing](https://dev.ideaspot360.com/cloud%20&%20devops/2026/11/03/kubernetes-pod-eviction-ephemeral-storage.html)

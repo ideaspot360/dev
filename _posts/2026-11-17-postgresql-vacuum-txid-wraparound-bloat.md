@@ -568,3 +568,11 @@ When investigating autovacuum lag or transaction ID warnings, follow this verifi
 - [ ] Check `pg_locks` for long-running `ACCESS EXCLUSIVE` or `SHARE UPDATE EXCLUSIVE` locks conflicting with autovacuum workers.
 - [ ] Confirm `autovacuum_vacuum_cost_delay = 0ms` or `1ms` and `autovacuum_vacuum_cost_limit >= 3000` on high-throughput NVMe storage nodes.
 - [ ] Monitor active vacuum progress via `pg_stat_progress_vacuum` to confirm workers are scanning and vacuuming heap blocks.
+
+---
+
+## Related Troubleshooting Guides
+
+- [PostgreSQL Transaction ID Wraparound & Autovacuum Freezing Failure](https://dev.ideaspot360.com/database%20&%20storage/2026/12/05/postgresql-transaction-id-wraparound-autovacuum-freezing.html)
+- [Debugging PostgreSQL Deadlocks: Root Cause, Row-Level Lock Queues & Advisory Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/03/postgres-deadlock-troubleshooting.html)
+- [PostgreSQL Connection Exhaustion & 53300 'sorry, too many clients already': Why Increasing max_connections Fails and How PgBouncer Fixes It](https://dev.ideaspot360.com/database%20&%20storage/2026/11/06/postgres-connection-pool-exhaustion-pgbouncer.html)

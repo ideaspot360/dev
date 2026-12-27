@@ -86,3 +86,11 @@ aws logs tail /aws/lambda/checkout-api --since 5m --filter-pattern "REPORT"
 1. Modern VPC-attached Lambdas use **Hyperplane ENIs**, so cold starts are driven by runtime/framework `Init Duration`, not VPC ENI creation.
 2. Use **Provisioned Concurrency** on a published alias (`prod`) for guaranteed zero-`Init` p99 latency, or **SnapStart** (published versions only, mutually exclusive with Provisioned Concurrency) to snapshot heavy runtimes like Java/Python/.NET.
 3. Replace 5-minute EventBridge warm-up pings with `aws_lambda_provisioned_concurrency_config` and monitor CloudWatch `ProvisionedConcurrencySpilloverInvocations` so concurrent bursts stay warm without surprise cold starts.
+
+---
+
+## Related Troubleshooting Guides
+
+- [Fixing Kubernetes ImagePullBackOff from ECR Token Expiry](https://dev.ideaspot360.com/cloud%20&%20devops/2026/12/27/kubernetes-imagepullbackoff-aws-ecr-token-expiry.html)
+- [Fixing MySQL Deadlock in High-Concurrency Transactions: Gap Locks vs Next-Key Locks](https://dev.ideaspot360.com/database%20&%20storage/2026/11/09/mysql-deadlock-gap-locks-next-key-locks.html)
+- [Production Post-Mortem: Mitigating AWS S3 503 SlowDown Throttling via High-Entropy Partition Prefixes](https://dev.ideaspot360.com/cloud/aws/architecture/cloud%20&%20devops/2026/11/22/aws-s3-503-slowdown-request-rate-partition-keys.html)
