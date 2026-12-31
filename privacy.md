@@ -7,7 +7,7 @@ permalink: /privacy.html
 <article class="post-content">
   <h1>Privacy Policy</h1>
   <p class="post-meta" style="margin-bottom: 24px;">
-    <span>Last Updated: November 03, 2026</span> &bull; <span>Effective Date: November 03, 2026</span>
+    <span>Last Updated: December 31, 2026</span> &bull; <span>Effective Date: November 03, 2026</span>
   </p>
 
   <p>At <strong>IdeaSpot360 Dev</strong> (accessible from <a href="https://dev.ideaspot360.com">https://dev.ideaspot360.com</a>), the privacy of our visitors is of extreme importance to us. This Privacy Policy document outlines the types of personal information that is received and collected by IdeaSpot360 Dev and how it is used.</p>
@@ -54,6 +54,6 @@ permalink: /privacy.html
   <p>IdeaSpot360 Dev does not knowingly collect any Personal Identifiable Information from children under the age of 13. If a parent or guardian believes that IdeaSpot360 Dev has in its database the personal information of a child under the age of 13, please contact us immediately and we will use our best efforts to promptly remove such information from our records.</p>
 
   <h2>6. Contact Us</h2>
-  <p>If you have any questions or require more information about our Privacy Policy, please feel free to contact our engineering editorial team at: <strong><a href="mailto:everhashk@gmail.com">everhashk@gmail.com</a></strong>.</p>
+  <p>If you have any questions or require more information about our Privacy Policy, please reach out via our <a href="{{ '/contact.html' | relative_url }}">Contact Page</a> (powered by Google Forms; submissions are processed in accordance with Google's Privacy Policy and used solely to respond to your inquiry).</p>
 </article>
 
