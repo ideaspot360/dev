@@ -52,7 +52,7 @@ Per the Linux `waitpid(2)` specification and Docker Engine init documentation, P
 
 > Source: [Docker Engine --init Reference](https://docs.docker.com/engine/reference/run/#specify-an-init-process) & [waitpid(2) Manual Page](https://man7.org/linux/man-pages/man2/waitpid.2.html)
 
-![Container PID 1 Zombie Leak (EAGAIN) vs tini / --init Reaping](diagram_container_pid1_zombie_tini.png)
+![Container PID 1 Zombie Leak (EAGAIN) vs tini / --init Reaping](/assets/images/diagram_container_pid1_zombie_tini.png)
 
 1. **Orphan Reparenting & Zombie Reaping**: Whenever an intermediate process exits before its children, the kernel reparents those orphaned children to PID 1. When those children eventually terminate, they remain in the `<defunct>` zombie state—occupying a PID slot in the kernel process table—until PID 1 calls `wait()` or `waitpid()` to read their exit status.
 2. **Default Signal Immunity**: The Linux kernel suppresses default `SIGTERM` and `SIGINT` termination behavior for PID 1. Unless the application explicitly traps those signals, `docker stop` waits 10 seconds and resorts to an ungraceful `SIGKILL`.

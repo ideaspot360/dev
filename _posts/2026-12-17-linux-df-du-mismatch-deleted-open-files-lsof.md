@@ -60,7 +60,7 @@ Per the Linux Kernel Virtual Filesystem (VFS) specification and `lsof(8)` docume
 
 > Source: [Linux Kernel VFS Documentation](https://www.kernel.org/doc/html/latest/filesystems/vfs.html) & [lsof(8) Manual Page](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
-![Linux df vs du Mismatch and Deleted-Open Files Architecture](diagram_linux_df_du_deleted_open_files.png)
+![Linux df vs du Mismatch and Deleted-Open Files Architecture](/assets/images/diagram_linux_df_du_deleted_open_files.png)
 
 1. **`du` walks directory entries**: `du` recursively calls `stat()` on visible paths in the directory tree. Once `rm` unlinks `/var/log/ingestor/pipeline.log`, `nlink` drops to `0` and `du` can no longer see the 70 GB file.
 2. **`df` reads the filesystem superblock**: `df` queries `statfs(2)` directly from the kernel superblock, which counts all blocks still pinned by active inodes—including unlinked inodes held open in `/proc/<PID>/fd/`.

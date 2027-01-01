@@ -48,7 +48,7 @@ Per the official `etcd` Maintenance Guide and Kubernetes etcd administration doc
 
 > Source: [etcd Maintenance Documentation](https://etcd.io/docs/latest/op-guide/maintenance/) & [Kubernetes etcd Administration](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/)
 
-![Kubernetes etcd NOSPACE Alarm: Compact, Defrag, and Disarm](diagram_etcd_nospace_compact_defrag_disarm.png)
+![Kubernetes etcd NOSPACE Alarm: Compact, Defrag, and Disarm](/assets/images/diagram_etcd_nospace_compact_defrag_disarm.png)
 
 1. **Logical Compaction (`compact`)**: Discards superseded MVCC revisions older than the target revision so `bbolt` can reuse those pages for future writes, but does not return blocks to the host filesystem.
 2. **Physical Defragmentation (`defrag`)**: Rewrites the `bbolt` backend file per member, reclaiming free pages back to the OS filesystem. Because `defrag` temporarily blocks reads and writes on the target member, run it sequentially starting with followers before the leader.

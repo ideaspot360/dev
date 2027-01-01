@@ -54,7 +54,7 @@ Per the Linux Kernel `admin-guide/sysctl/fs` documentation, `inotify` limits are
 
 > Source: [Linux Kernel Documentation - sysctl/fs](https://www.kernel.org/doc/html/latest/admin-guide/sysctl/fs.html) & [Kubernetes Sysctl Guide](https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/)
 
-![Kubernetes Shared Kernel: inotify Watch Exhaustion (ENOSPC)](diagram_linux_inotify_k8s_watches.png)
+![Kubernetes Shared Kernel: inotify Watch Exhaustion (ENOSPC)](/assets/images/diagram_linux_inotify_k8s_watches.png)
 
 1. **Cumulative UID 0 Consumption**: Most infrastructure pods (log tailers, CSI drivers, build containers) run as `root` (`UID 0`) by default. Every watch created by Pod A, Pod B, and Pod C pools into the single host `UID 0` budget.
 2. **Three Separate Kernel Thresholds**:

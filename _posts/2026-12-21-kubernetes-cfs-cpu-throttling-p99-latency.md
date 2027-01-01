@@ -45,7 +45,7 @@ Per the Kubernetes Resource Management documentation and Linux Kernel CFS Bandwi
 
 > Source: [Kubernetes Resource Management](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) & [Linux Kernel CFS Bandwidth Control](https://docs.kernel.org/scheduler/sched-bwc.html)
 
-![Kubernetes CFS CPU Throttling: Why Low CPU Limits Spike p99 Latency](diagram_k8s_cfs_cpu_throttling_p99.png)
+![Kubernetes CFS CPU Throttling: Why Low CPU Limits Spike p99 Latency](/assets/images/diagram_k8s_cfs_cpu_throttling_p99.png)
 
 1. **100 ms Enforcement Window**: By default, the CFS period (`cpu.max` second field / `cpu.cfs_period_us`) is `100,000` microseconds (`100 ms`). A `2` CPU limit grants `200,000` microseconds (`200 ms`) of total CPU execution time across all threads in that window.
 2. **Multi-Threaded Burst Exhaustion**: If 16 threads wake up simultaneously to parse JSON or run TLS handshakes, they consume `200 ms` of aggregate CPU time in just `12.5 ms` of wall-clock time (`16 * 12.5 ms = 200 ms`).

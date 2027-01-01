@@ -57,7 +57,7 @@ Per the official Linux Kernel `sysctl/fs` documentation and `systemd.exec(5)` sp
 Process Limit (ulimit -n / LimitNOFILE)  <=  fs.nr_open  <=  fs.file-max
 ```
 
-![Linux File Descriptor Hierarchy: EMFILE vs ENFILE](diagram_linux_fd_hierarchy_emfile.png)
+![Linux File Descriptor Hierarchy: EMFILE vs ENFILE](/assets/images/diagram_linux_fd_hierarchy_emfile.png)
 
 ### Why `/etc/security/limits.conf` Failed to Apply
 1. **PAM vs. PID 1 (`systemd`)**: `/etc/security/limits.conf` is enforced by `pam_limits.so` exclusively during interactive login sessions (such as SSH or `su`). Services started by `systemd` (PID 1) do not pass through PAM authentication. Instead, they inherit `DefaultLimitNOFILE` from `/etc/systemd/system.conf` or the unit-specific `LimitNOFILE` directive (as documented in `systemd.exec(5)`).

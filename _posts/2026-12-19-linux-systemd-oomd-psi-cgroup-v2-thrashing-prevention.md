@@ -52,7 +52,7 @@ Per the official `systemd-oomd.service(8)` and Linux Kernel PSI documentation, `
 
 > Source: [systemd-oomd.service(8) Manual](https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html) & [Linux Kernel PSI Documentation](https://docs.kernel.org/accounting/psi.html)
 
-![Linux systemd-oomd & cgroup v2 PSI vs Kernel OOM Killer](diagram_systemd_oomd_psi_cgroup_v2.png)
+![Linux systemd-oomd & cgroup v2 PSI vs Kernel OOM Killer](/assets/images/diagram_systemd_oomd_psi_cgroup_v2.png)
 
 1. **PSI `some` vs `full` Windows**: Kernel PSI tracks the percentage of wall-clock time where *some* tasks or *all* (`full`) tasks in a cgroup are stalled waiting on memory (`avg10`, `avg60`, `avg300` in `memory.pressure`).
 2. **Why Swap Is Strongly Recommended**: Swap gives `systemd-oomd` a crucial time window to observe rising `memory.pressure` over `DefaultMemoryPressureDurationSec` (e.g., `20s`) before the system locks up completely.
