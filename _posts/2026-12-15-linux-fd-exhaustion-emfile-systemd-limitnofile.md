@@ -3,7 +3,7 @@ date: 2026-12-15 11:18:21 +0900
 layout: post
 title: "Resolving Linux Too Many Open Files (EMFILE & ENFILE): Tuning fs.nr_open, fs.file-max, and systemd LimitNOFILE in Production"
 category: Systems & Networking
-tags: [Linux, Kernel, Systemd, Nginx, DevOps, Sysctl, Performance, Troubleshooting]
+tags: [Linux, Kernel, systemd, Nginx, DevOps, sysctl, Performance, Troubleshooting]
 pair_id: pair_20261215
 fact_check_sources:
   - "https://www.kernel.org/doc/html/latest/admin-guide/sysctl/fs.html"

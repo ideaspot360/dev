@@ -4,7 +4,7 @@ layout: post
 title: "Fixing AWS ALB 502 Bad Gateway Keep-Alive Timeout Races"
 date: 2027-01-12 10:18:29 +0900
 category: "Systems & Networking"
-tags: ["AWS", "ALB", "502BadGateway", "NodeJS", "Nginx", "Networking"]
+tags: [AWS, ALB, 502BadGateway, Node.js, Nginx, Networking]
 verification_date: "2026-12-23"
 fact_check_sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html", "https://nodejs.org/api/http.html#serverkeepalivetimeout"]
 ---

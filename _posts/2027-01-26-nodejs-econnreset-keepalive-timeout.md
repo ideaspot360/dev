@@ -4,7 +4,7 @@ title: "Fixing Node.js ECONNRESET Behind AWS ALB and Nginx"
 date: 2027-01-26 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["nodejs", "econnreset", "alb", "nginx", "keepalive"]
+tags: [Node.js, econnreset, ALB, Nginx, KeepAlive]
 pair_id: pair_20270126
 verification_date: "2026-12-23"
 fact_check_sources:

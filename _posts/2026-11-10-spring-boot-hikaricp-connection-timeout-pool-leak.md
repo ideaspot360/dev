@@ -4,7 +4,7 @@ title: "Resolving Spring Boot HikariCP Connection Timeout: Pool Leak & LeakDetec
 date: 2026-11-10 10:37:42 +0900
 category: "Database & Storage"
 categories: ["Database & Storage"]
-tags: [springboot, hikaricp, connection-pool, postgresql, database-tuning, java, jpa, performance]
+tags: [SpringBoot, hikaricp, ConnectionPool, PostgreSQL, database-tuning, Java, jpa, Performance]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When high-concurrency traffic bursts trigger HikariCP Connection is not available request timed out after 30000ms errors, expanding maximum-pool-size often collapses PostgreSQL. Here is how holding connections during external HTTP I/O and OSIV causes starvation, how leak-detection-threshold detects leaks, and how transaction decoupling restores database throughput."
 verification_date: "2026-11-23"

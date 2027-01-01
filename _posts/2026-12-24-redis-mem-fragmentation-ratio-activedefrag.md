@@ -3,7 +3,7 @@ date: 2026-12-24 10:18:42 +0900
 layout: post
 title: "Fixing Redis mem_fragmentation_ratio Without Restarting"
 category: Database & Storage
-tags: [Redis, jemalloc, mem_fragmentation_ratio, activedefrag, Memory Fragmentation, Troubleshooting, DevOps]
+tags: [Redis, jemalloc, mem_fragmentation_ratio, activedefrag, MemoryFragmentation, Troubleshooting, DevOps]
 pair_id: "pair_20261224"
 fact_check_sources:
   - "https://redis.io/docs/latest/commands/info/"

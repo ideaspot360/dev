@@ -4,7 +4,7 @@ title: "Resolving Linux NIC RX Ring Buffer Drops & SoftIRQ Saturation: High PPS 
 date: 2026-12-14 10:34:09 +0900
 category: "Systems & Networking"
 categories: ["Systems & Networking"]
-tags: [Linux, Networking, Kernel, Performance, DevOps, Sysctl, Ethtool, HighConcurrency]
+tags: [Linux, Networking, Kernel, Performance, DevOps, sysctl, Ethtool, HighConcurrency]
 pair_id: pair_20261214
 fact_check_sources:
   - "https://github.com/torvalds/linux/blob/master/net/core/dev.c"

@@ -3,7 +3,7 @@ date: 2026-12-22 10:43:17 +0900
 layout: post
 title: "Resolving Go net/http EOF and Connection Reset Errors Under Keep-Alive Idle Timeout Races"
 category: Cloud & DevOps
-tags: [Go, net/http, Keep-Alive, EOF, AWS ALB, Nginx, Connection Pool, Troubleshooting]
+tags: [Go, net/http, KeepAlive, EOF, AWS ALB, Nginx, ConnectionPool, Troubleshooting]
 pair_id: "pair_20261222"
 fact_check_sources:
   - "https://pkg.go.dev/net/http#Transport"

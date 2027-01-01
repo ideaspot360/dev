@@ -4,7 +4,7 @@ title: "Fixing Kafka Consumer Lag & Rebalance Storms: CommitFailedException, max
 date: 2026-11-05 10:18:42 +0900
 category: "Systems & Networking"
 categories: ["Systems & Networking"]
-tags: [kafka, distributed-systems, backend, spring-boot, microservices, troubleshooting]
+tags: [Kafka, DistributedSystems, backend, SpringBoot, Microservices, Troubleshooting]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When Kafka consumers repeatedly crash with CommitFailedException and trigger rebalance storms, increasing max.poll.interval.ms masks thread starvation. Here is how decoupled heartbeat threads, bounded poll records sizing, KIP-345 static membership, and CooperativeStickyAssignor eliminate cascading rebalances."
 verification_date: "2026-11-23"

@@ -4,7 +4,7 @@ title: "Fixing JVM OOMKilled (Exit 137) on Kubernetes cgroup v2"
 date: 2027-01-19 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
-tags: ["kubernetes", "jvm", "oomkilled", "cgroup-v2", "troubleshooting"]
+tags: [Kubernetes, JVM, OOMKilled, cgroupv2, Troubleshooting]
 pair_id: pair_20270119
 verification_date: "2026-12-23"
 fact_check_sources:

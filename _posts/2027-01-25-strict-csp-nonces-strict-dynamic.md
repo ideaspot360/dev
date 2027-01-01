@@ -4,7 +4,7 @@ title: "Fixing Strict CSP Nonces and 'strict-dynamic' Violations"
 date: 2027-01-25 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["csp", "security", "xss", "http", "nginx"]
+tags: [csp, Security, xss, HTTP, Nginx]
 pair_id: pair_20270125
 verification_date: "2026-12-23"
 fact_check_sources:

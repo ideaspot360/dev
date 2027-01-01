@@ -3,7 +3,7 @@ date: 2027-01-01 10:32:47 +0900
 layout: post
 title: "Fixing Kubernetes Rolling Update 502 with preStop Hooks"
 category: Cloud & DevOps
-tags: [Kubernetes, preStop, 502 Bad Gateway, Rolling Update, kube-proxy, terminationGracePeriodSeconds, Troubleshooting]
+tags: [Kubernetes, preStop, 502BadGateway, Rolling Update, kube-proxy, terminationGracePeriodSeconds, Troubleshooting]
 pair_id: "pair_20270101"
 fact_check_sources:
   - "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination"

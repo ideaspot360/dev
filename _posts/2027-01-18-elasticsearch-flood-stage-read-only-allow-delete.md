@@ -4,7 +4,7 @@ title: "Fixing Elasticsearch FORBIDDEN/12 flood_stage Read-Only Blocks"
 date: 2027-01-18 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
-tags: ["elasticsearch", "troubleshooting", "disk-watermark", "flood-stage", "observability"]
+tags: [elasticsearch, Troubleshooting, disk-watermark, flood-stage, Observability]
 pair_id: pair_20270118
 verification_date: "2026-12-23"
 fact_check_sources:

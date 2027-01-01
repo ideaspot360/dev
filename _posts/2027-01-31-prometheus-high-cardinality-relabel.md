@@ -4,7 +4,7 @@ title: "Fixing Prometheus High Cardinality and TSDB OOMKills"
 date: 2027-01-31 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
-tags: ["prometheus", "monitoring", "tsdb", "cardinality", "devops"]
+tags: [Prometheus, monitoring, TSDB, cardinality, DevOps]
 pair_id: pair_20270131
 verification_date: "2026-12-23"
 fact_check_sources:

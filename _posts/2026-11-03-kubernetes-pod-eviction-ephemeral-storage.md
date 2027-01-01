@@ -4,7 +4,7 @@ title: "Fixing Kubernetes Pod Evictions and CrashLoopBackOff: Ephemeral Storage 
 date: 2026-11-03 10:24:43 +0900
 category: "Cloud & DevOps"
 categories: ["Cloud & DevOps"]
-tags: [kubernetes, devops, docker, containers, troubleshooting]
+tags: [Kubernetes, DevOps, Docker, Containers, Troubleshooting]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When your Kubernetes pods suddenly enter an Evicted or CrashLoopBackOff state due to 'ephemeral-storage exceeded', increasing CPU or RAM limits will not prevent node drain. Here is how k8s local storage accounting actually works."
 verification_date: "2026-11-23"

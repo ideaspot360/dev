@@ -3,7 +3,7 @@ date: 2026-12-23 09:47:23 +0900
 layout: post
 title: "Preventing Go OOMKilled (137) with GOMEMLIMIT and cgroup v2"
 category: Cloud & DevOps
-tags: [Go, GOMEMLIMIT, GOGC, Kubernetes, OOMKilled, cgroupv2, Garbage Collection, Troubleshooting]
+tags: [Go, GOMEMLIMIT, GOGC, Kubernetes, OOMKilled, cgroupv2, GarbageCollection, Troubleshooting]
 pair_id: "pair_20261223"
 fact_check_sources:
   - "https://pkg.go.dev/runtime#hdr-Environment_Variables"

@@ -4,7 +4,7 @@ title: "Fixing CORS Preflight OPTIONS Latency and Credential Errors"
 date: 2027-01-24 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["cors", "http", "nginx", "preflight", "troubleshooting"]
+tags: [cors, HTTP, Nginx, preflight, Troubleshooting]
 pair_id: pair_20270124
 verification_date: "2026-12-23"
 fact_check_sources:

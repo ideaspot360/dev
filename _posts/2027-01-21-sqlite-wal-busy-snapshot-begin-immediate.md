@@ -4,7 +4,7 @@ title: "Fixing SQLite SQLITE_BUSY_SNAPSHOT with BEGIN IMMEDIATE"
 date: 2027-01-21 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
-tags: ["sqlite", "wal", "sqlite-busy", "concurrency", "troubleshooting"]
+tags: [sqlite, wal, sqlite-busy, Concurrency, Troubleshooting]
 pair_id: pair_20270121
 verification_date: "2026-12-23"
 fact_check_sources:

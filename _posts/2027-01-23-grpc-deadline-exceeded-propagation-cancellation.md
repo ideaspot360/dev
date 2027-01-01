@@ -4,7 +4,7 @@ title: "Fixing gRPC DEADLINE_EXCEEDED (Code 4) Context Leaks"
 date: 2027-01-23 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["grpc", "http2", "microservices", "timeout", "troubleshooting"]
+tags: [gRPC, HTTP2, Microservices, timeout, Troubleshooting]
 pair_id: pair_20270123
 verification_date: "2026-12-23"
 fact_check_sources:

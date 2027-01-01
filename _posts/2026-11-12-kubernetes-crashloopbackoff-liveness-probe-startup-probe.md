@@ -4,7 +4,7 @@ title: "Troubleshooting Kubernetes CrashLoopBackOff: Liveness Probe Misconfigura
 date: 2026-11-12 10:46:38 +0900
 category: "Cloud & DevOps"
 categories: ["Cloud & DevOps"]
-tags: [kubernetes, crashloopbackoff, liveness-probe, startup-probe, spring-boot, devops, microservices]
+tags: [Kubernetes, crashloopbackoff, liveness-probe, startup-probe, SpringBoot, DevOps, Microservices]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When heavy Spring Boot and gRPC microservices enter Kubernetes CrashLoopBackOff during cold starts, aggressive liveness probes repeatedly kill initializing containers. Here is how Kubelet probe workers evaluate health in pkg/kubelet/prober/worker.go, the mathematics of CrashLoopBackOff exponential backoff, native gRPC vs HTTP probe execution in pkg/probe/grpc/grpc.go, why pointing liveness to deep dependencies causes cluster restart storms, and how to configure dedicated startupProbes for zero-downtime rollouts."
 verification_date: "2026-11-23"

@@ -4,7 +4,7 @@ title: "Resolving Linux TCP Listen Backlog Drops: net.core.somaxconn & tcp_max_s
 date: 2026-12-11 10:15:24 +0900
 category: "Systems & Networking"
 categories: ["Systems & Networking"]
-tags: [Linux, Networking, TCP, DevOps, Kubernetes, Sysctl, Performance]
+tags: [Linux, Networking, TCP, DevOps, Kubernetes, sysctl, Performance]
 pair_id: pair_20261211
 fact_check_sources:
   - "https://man7.org/linux/man-pages/man2/listen.2.html"

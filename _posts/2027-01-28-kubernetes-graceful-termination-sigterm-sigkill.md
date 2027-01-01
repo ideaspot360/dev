@@ -4,7 +4,7 @@ title: "Fixing Kubernetes SIGKILL 137 with preStop and SIGTERM"
 date: 2027-01-28 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
-tags: ["kubernetes", "sigterm", "sigkill", "prestop", "devops"]
+tags: [Kubernetes, sigterm, sigkill, preStop, DevOps]
 pair_id: pair_20270128
 verification_date: "2026-12-23"
 fact_check_sources:

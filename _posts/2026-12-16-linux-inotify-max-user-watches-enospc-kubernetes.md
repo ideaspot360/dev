@@ -3,7 +3,7 @@ date: 2026-12-16 11:23:50 +0900
 layout: post
 title: "Resolving Linux inotify ENOSPC in Kubernetes: Tuning fs.inotify.max_user_watches, max_user_instances, and Shared Kernel UID Limits"
 category: Systems & Networking
-tags: [Linux, Kubernetes, inotify, ENOSPC, Fluentbit, Sysctl, DevOps, Troubleshooting]
+tags: [Linux, Kubernetes, inotify, ENOSPC, Fluentbit, sysctl, DevOps, Troubleshooting]
 pair_id: pair_20261216
 fact_check_sources:
   - "https://www.kernel.org/doc/html/latest/admin-guide/sysctl/fs.html"

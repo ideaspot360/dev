@@ -4,7 +4,7 @@ title: "Tuning MySQL InnoDB Buffer Pool Size and Hit Ratio"
 date: 2027-02-03 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
-tags: ["mysql", "innodb", "buffer-pool", "performance", "database"]
+tags: [MySQL, InnoDB, buffer-pool, Performance, Database]
 pair_id: pair_20270203
 verification_date: "2026-12-23"
 fact_check_sources:

@@ -4,7 +4,7 @@ title: "Resolving Linux Page Cache Dirty Memory Writeback Throttling: High I/O W
 date: 2026-12-13 10:18:25 +0900
 category: "Systems & Networking"
 categories: ["Systems & Networking"]
-tags: [Linux, Kernel, Performance, Storage, DevOps, Sysctl, Architecture, HighConcurrency]
+tags: [Linux, Kernel, Performance, Storage, DevOps, sysctl, Architecture, HighConcurrency]
 pair_id: pair_20261213
 fact_check_sources:
   - "https://github.com/torvalds/linux/blob/master/mm/page-writeback.c"

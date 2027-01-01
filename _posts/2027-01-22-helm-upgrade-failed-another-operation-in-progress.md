@@ -4,7 +4,7 @@ title: "Fixing Helm UPGRADE FAILED: another operation in progress"
 date: 2027-01-22 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
-tags: ["helm", "kubernetes", "ci-cd", "troubleshooting", "devops"]
+tags: [helm, Kubernetes, CI/CD, Troubleshooting, DevOps]
 pair_id: pair_20270122
 verification_date: "2026-12-23"
 fact_check_sources:

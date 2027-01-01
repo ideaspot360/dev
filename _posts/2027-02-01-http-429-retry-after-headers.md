@@ -4,7 +4,7 @@ title: "Fixing HTTP 429 Loops with Retry-After and Jitter"
 date: 2027-02-01 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["http", "429", "ratelimit", "retry-after", "api"]
+tags: [HTTP, 429, ratelimit, retry-after, api]
 pair_id: pair_20270201
 verification_date: "2026-12-23"
 fact_check_sources:

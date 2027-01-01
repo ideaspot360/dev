@@ -4,7 +4,7 @@ title: "Fixing Redis BGSAVE CoW Memory Spikes and THP Stalls"
 date: 2027-01-29 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["redis", "linux", "memory", "fork", "troubleshooting"]
+tags: [Redis, Linux, Memory, fork, Troubleshooting]
 pair_id: pair_20270129
 verification_date: "2026-12-23"
 fact_check_sources:

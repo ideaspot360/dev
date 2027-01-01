@@ -4,7 +4,7 @@ title: "Fixing Nginx 502 Bad Gateway: upstream prematurely closed connection & k
 date: 2026-11-15 10:52:43 +0900
 category: "Systems & Networking"
 categories: [DevOps, Nginx]
-tags: [Nginx, ReverseProxy, 502BadGateway, KeepAlive, TCP, Architecture, Tomcat, Nodejs, Go, Gunicorn]
+tags: [Nginx, ReverseProxy, 502BadGateway, KeepAlive, TCP, Architecture, Tomcat, Node.js, Go, Gunicorn]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "Intermittent Nginx 502 Bad Gateway errors with 'upstream prematurely closed connection while reading response header' occur under sustained concurrency due to TCP Keep-Alive race conditions between reverse proxies and upstream application servers. Here is an architectural deep dive into RFC 9293 connection teardown mechanics, idle socket timeout mismatch equations, upstream connection pooling, proxy_next_upstream idempotency, and production configuration matrices across Tomcat, Node.js, Gunicorn, and Go."
 verification_date: "2026-11-23"

@@ -4,7 +4,7 @@ title: "Fixing MySQL Deadlock in High-Concurrency Transactions: Gap Locks vs Nex
 date: 2026-11-09 10:14:38 +0900
 category: "Database & Storage"
 categories: ["Database & Storage"]
-tags: [mysql, innodb, deadlock, gap-lock, next-key-lock, transaction-isolation, database-tuning, performance]
+tags: [MySQL, InnoDB, deadlock, gap-lock, next-key-lock, transaction-isolation, database-tuning, Performance]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When concurrent INSERT statements fail with MySQL Error 1213 (Deadlock found when trying to get lock), application retries only worsen lock contention. Here is how InnoDB Gap Locks, Next-Key Locks, and Insert Intention Locks interact, and how transitioning to READ COMMITTED and atomic idempotency eliminates deadlocks."
 verification_date: "2026-11-23"

@@ -4,7 +4,7 @@ title: "JVM Metaspace OutOfMemoryError & ClassLoader Leaks: Why Jacking Up MaxMe
 date: 2026-11-08 09:23:41 +0900
 category: "Systems & Networking"
 categories: ["Systems & Networking"]
-tags: [jvm, java, spring-boot, memory-leak, performance-tuning, troubleshooting]
+tags: [JVM, Java, SpringBoot, MemoryLeak, performance-tuning, Troubleshooting]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When Spring Boot services crash with java.lang.OutOfMemoryError: Metaspace, endlessly increasing -XX:MaxMetaspaceSize invites host kernel OOM kills. Here is how Native Memory Tracking (NMT), ClassLoader lifecycles, and dynamic proxy cache sizing resolve native leaks."
 verification_date: "2026-11-23"

@@ -4,7 +4,7 @@ layout: post
 title: "Fixing gRPC GOAWAY ENHANCE_YOUR_CALM too_many_pings"
 date: 2027-01-05 10:22:47 +0900
 category: "Systems & Networking"
-tags: ["gRPC", "HTTP2", "GOAWAY", "Keepalive", "Go", "Networking"]
+tags: [gRPC, HTTP2, GOAWAY, KeepAlive, Go, Networking]
 verification_date: "2026-12-23"
 fact_check_sources: ["https://pkg.go.dev/google.golang.org/grpc/keepalive", "https://grpc.io/docs/guides/keepalive/"]
 ---

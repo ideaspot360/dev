@@ -4,7 +4,7 @@ title: "Linux TCP TIME_WAIT Saturation & EADDRNOTAVAIL: Why tcp_tw_recycle Fails
 date: 2026-11-07 07:18:43 +0900
 category: "Systems & Networking"
 categories: ["Systems & Networking"]
-tags: [linux, networking, tcp-ip, troubleshooting, high-throughput, microservices]
+tags: [Linux, Networking, tcp-ip, Troubleshooting, HighThroughput, Microservices]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When high-throughput microservices flood upstream internal APIs, rapid TCP connection turnover triggers catastrophic TIME_WAIT ephemeral port exhaustion with EADDRNOTAVAIL. Here is why the deprecated tcp_tw_recycle breaks behind NAT, why tcp_fin_timeout does not shorten TIME_WAIT, and how net.ipv4.tcp_tw_reuse combined with client-side connection pooling solves port saturation."
 verification_date: "2026-11-23"

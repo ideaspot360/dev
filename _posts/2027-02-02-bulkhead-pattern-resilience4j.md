@@ -4,7 +4,7 @@ title: "Isolating Microservice Outages with Resilience4j Bulkheads"
 date: 2027-02-02 10:21:08 +0900
 categories: ["Cloud & DevOps"]
 category: "Cloud & DevOps"
-tags: ["microservices", "resilience", "bulkhead", "resilience4j", "architecture"]
+tags: [Microservices, resilience, bulkhead, resilience4j, Architecture]
 pair_id: pair_20270202
 verification_date: "2026-12-23"
 fact_check_sources:

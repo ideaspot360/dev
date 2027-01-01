@@ -4,7 +4,7 @@ title: "Fixing epoll Thundering Herd: EPOLLEXCLUSIVE vs SO_REUSEPORT"
 date: 2027-01-20 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["linux", "epoll", "networking", "kernel", "performance"]
+tags: [Linux, epoll, Networking, Kernel, Performance]
 pair_id: pair_20270120
 verification_date: "2026-12-23"
 fact_check_sources:

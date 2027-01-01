@@ -4,7 +4,7 @@ title: "Fixing Slow PostgreSQL Queries with EXPLAIN BUFFERS"
 date: 2027-01-30 10:21:08 +0900
 categories: ["Database & Storage"]
 category: "Database & Storage"
-tags: ["postgresql", "explain", "sql", "indexing", "performance"]
+tags: [PostgreSQL, explain, SQL, indexing, Performance]
 pair_id: pair_20270130
 verification_date: "2026-12-23"
 fact_check_sources:

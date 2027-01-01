@@ -4,7 +4,7 @@ title: "Fixing Redis OOM: 'command not allowed when used memory > maxmemory' - E
 date: 2026-11-04 11:27:43 +0900
 category: "Database & Storage"
 categories: ["Database & Storage"]
-tags: [redis, caching, backend, devops, database, troubleshooting]
+tags: [Redis, Caching, backend, DevOps, Database, Troubleshooting]
 author: "IdeaSpot360 Engineering Notes"
 excerpt: "When Redis throws 'OOM command not allowed', increasing instance RAM often triggers catastrophic latency spikes during BGSAVE. Here is how jemalloc memory fragmentation, client output buffers, and maxmemory-policy actually interact under heavy write load."
 verification_date: "2026-11-23"

@@ -4,7 +4,7 @@ title: "Fixing Dead TCP Connections with Linux Keepalive Tuning"
 date: 2027-01-27 10:21:08 +0900
 categories: ["Systems & Networking"]
 category: "Systems & Networking"
-tags: ["linux", "tcp", "keepalive", "sysctl", "networking"]
+tags: [Linux, TCP, KeepAlive, sysctl, Networking]
 pair_id: pair_20270127
 verification_date: "2026-12-23"
 fact_check_sources:

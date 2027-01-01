@@ -4,7 +4,7 @@ title: "Resolving Linux & Kubernetes Conntrack Table Saturation: nf_conntrack: t
 date: 2026-12-12 11:34:58 +0900
 category: "Systems & Networking"
 categories: ["Systems & Networking"]
-tags: [Linux, Kubernetes, Networking, DevOps, Sysctl, Conntrack, Performance, Netfilter]
+tags: [Linux, Kubernetes, Networking, DevOps, sysctl, Conntrack, Performance, Netfilter]
 pair_id: pair_20261212
 fact_check_sources:
   - "https://github.com/torvalds/linux/blob/master/net/netfilter/nf_conntrack_core.c"
